@@ -1,3 +1,11 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/estudio", "destination": "https://estudiojulian.vercel.app/" },
+    { "source": "/estudio/:path*", "destination": "https://estudiojulian.vercel.app/:path*" },
+    { "source": "/math/:path*", "destination": "https://estudiojulian.vercel.app/math/:path*" },
+    { "source": "/english/:path*", "destination": "https://estudiojulian.vercel.app/english/:path*" },
+    { "source": "/literature/:path*", "destination": "https://estudiojulian.vercel.app/literature/:path*" },
+    { "source": "/social_studies/:path*", "destination": "https://estudiojulian.vercel.app/social_studies/:path*" }
+  ]
 }
