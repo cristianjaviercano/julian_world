@@ -1,0 +1,900 @@
+<title>Zona de Aventuras de Julián</title>
+<meta name="claude:search" content="Módulo de estudio infantil de segundo nivel que une música, fútbol, lectura y escritura en español e inglés. Tiene canciones con sílabas y notas de colores para piano, guitarra y acordeón, acordes, juegos de oído y ritmo, cuentos con preguntas y cronómetro de lectura, juegos de ortografía y diario, inglés con canciones de Michael Jackson y villancicos, y una copa de penaltis de preguntas. Parece un cuaderno de juegos colorido con estrellas de premio.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a child's game book, bright and warm, same family as "¡Super Julián Estudia!"
+   IDEA a cuaderno de juegos: five pages (Música, Lectura, Escritura, English, Fútbol), stars as stickers
+   PICTURE the working thing on each page: song on coloured notes over piano/guitar/accordion; story card; pitch
+   COLOUR cream #FFFDF7 ground, ink #2D3748, teal, purple, grass green, orange, star gold
+   TYPE Fredoka display + Nunito text (same as the existing site)
+   LAYOUT laptop: tab bar, segmented sub-pages, tool + side panel; phone: stacked, instrument full width */
+:root{color-scheme:light;--bg:#FFFDF7;--card:#fff;--ink:#2D3748;--mut:#5d6b80;--teal:#2EC4B6;--tealD:#1F968B;--lit:#9B5DE5;--litD:#7226C2;--math:#FF5E7E;--org:#FFA41B;--orgD:#D67E00;--star:#FFD124;--ok:#20BF55;--bad:#FF4757;--grass:#2fa84f;--grassD:#1f8a3c;--line:#ECE6D6;--sh:0 10px 25px rgba(0,0,0,.08),0 4px 10px rgba(0,0,0,.04)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.tab{font-family:Fredoka,Nunito,system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header{background:var(--teal);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;justify-content:space-between}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:700}
+.sub{margin:4px 0 0;font-size:16px;opacity:.95}
+.hud{display:flex;gap:10px;flex-wrap:wrap}
+.pill{background:#fff;color:var(--ink);border:0;border-radius:999px;padding:8px 16px;font-size:18px;font-weight:700;box-shadow:var(--sh);cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+.tabs{display:flex;gap:6px;margin-top:16px;overflow-x:auto;scrollbar-width:none}
+.tab{flex:0 0 auto;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:18px;font-weight:600;padding:12px 16px;border-radius:18px 18px 0 0;cursor:pointer;min-height:48px}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{padding-block:20px 40px}
+h2{font-size:30px;line-height:1.1;margin:0 0 6px;letter-spacing:-.01em}
+h3{font-size:22px;margin:0 0 8px;line-height:1.2}
+.intro{margin:0 0 14px;color:var(--mut);max-width:72ch}
+.seg{display:flex;gap:6px;flex-wrap:wrap;background:#F3EEE1;padding:6px;border-radius:18px;margin:0 0 16px;width:fit-content;max-width:100%}
+.seg button{border:0;background:transparent;border-radius:14px;padding:10px 14px;font-size:16px;font-weight:600;cursor:pointer;color:var(--ink);min-height:44px}
+.seg button[aria-pressed=true]{background:#fff;box-shadow:var(--sh)}
+.card{background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:18px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+.grid2e{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+@media(max-width:860px){.grid2,.grid2e{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:3px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:16px;font-weight:600;cursor:pointer;min-height:44px;color:var(--ink)}
+.chip[aria-pressed=true]{border-color:var(--teal);background:#E6FAF7}
+.chip small{font-family:Nunito;font-weight:900;color:var(--mut);margin-left:4px;font-size:12px}
+.lv{display:inline-block;font:900 11px Nunito;border-radius:6px;padding:1px 5px;margin-left:4px;color:#fff;vertical-align:2px}
+.lv1{background:var(--ok)}.lv2{background:var(--org)}.lv3{background:var(--math)}
+.btn{border:0;border-radius:16px;padding:11px 17px;font-size:17px;font-weight:600;cursor:pointer;min-height:48px;color:#fff;background:var(--teal);box-shadow:0 4px 0 var(--tealD);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--tealD)}
+.btn.p{background:var(--lit);box-shadow:0 4px 0 var(--litD)}
+.btn.g{background:var(--grass);box-shadow:0 4px 0 var(--grassD)}
+.btn.o{background:var(--org);box-shadow:0 4px 0 var(--orgD)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--line);border:2px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.msg{min-height:28px;font-weight:800;margin-top:8px}
+.msg.ok{color:var(--ok)}.msg.no{color:var(--bad)}
+.note{font-size:14px;color:var(--mut);margin:8px 0 0}
+input[type=text],textarea,select{font:700 19px Nunito;padding:10px 14px;border-radius:14px;border:3px solid var(--line);color:var(--ink);background:#fff}
+input[type=text]{width:100%;max-width:320px}
+textarea{width:100%;min-height:150px;resize:vertical;line-height:1.6}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--lit)}
+/* song */
+.song{display:grid;gap:10px;margin:8px 0 14px}
+.ln{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end}
+.chd{flex-basis:100%;display:flex;gap:6px;font:700 14px Fredoka;color:var(--litD)}
+.chd span{background:#F3EBFF;border-radius:8px;padding:1px 8px}
+.sy{display:grid;justify-items:center;gap:3px;min-width:46px}
+.sy b{font-size:19px;font-family:Fredoka;font-weight:600;line-height:1}
+.nt{display:grid;place-items:center;width:44px;height:38px;border-radius:11px;font:800 12px/1.05 Nunito;color:#1d2430;text-align:center}
+.sy.on .nt{outline:4px solid var(--ink);transform:scale(1.12)}
+.sy.on b{color:var(--litD)}
+.sy.done{opacity:.45}
+.inst{display:flex;gap:6px;margin:6px 0 8px}
+.piano{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px;background:#2D3748;padding:7px;border-radius:18px}
+.key{height:140px;border:0;border-radius:0 0 10px 10px;background:#fff;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:0 0 7px;cursor:pointer;font:700 14px Fredoka;color:var(--ink);gap:3px;touch-action:manipulation}
+.key i{width:70%;height:9px;border-radius:5px;display:block}
+.key span{font:800 11px Nunito;color:var(--mut)}
+.key.hit{background:#FFF3C4}
+.next{box-shadow:inset 0 -8px 0 var(--star)!important;animation:pulse 1s infinite}
+@keyframes pulse{50%{filter:brightness(1.12)}}
+@media(prefers-reduced-motion:reduce){.next{animation:none}}
+.fret{background:#8B5A2B;border-radius:16px;padding:10px 8px;overflow-x:auto}
+.fret table{border-collapse:collapse;width:100%;min-width:320px}
+.fret td{height:42px;border-right:4px solid #D9D9D9;position:relative;padding:0;text-align:center}
+.fret td:first-child{border-right:7px solid #F5F0E6;width:54px}
+.fret td::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:var(--sw,2px) solid #E8E0C8}
+.fret th{font:800 12px Nunito;color:#F5E6CC;padding:2px 0}
+.fret button{position:relative;z-index:1;width:36px;height:30px;border-radius:15px;border:0;background:transparent;cursor:pointer;font:800 11px Nunito;color:transparent}
+.fret button:hover{background:rgba(255,255,255,.25)}
+.fret button.has{background:var(--c);color:#1d2430}
+.fret button.next{outline:4px solid var(--star)}
+.acc{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:#2D3748;color:#fff;border-radius:18px;padding:14px}
+.acc .big{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;font:700 26px/1.1 Fredoka;color:#1d2430;text-align:center}
+.acc p{margin:4px 0}
+.acc .bel{font:700 22px Fredoka}
+details{margin-top:12px}
+summary{cursor:pointer;font:600 17px Fredoka;padding:6px 0}
+.cfg{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:6px;align-items:center;margin-top:8px;font-size:15px}
+.cfg select,.cfg input{font-size:15px;padding:6px 8px;border-width:2px;border-radius:10px;width:100%}
+.fill{font-size:21px;font-family:Fredoka;line-height:1.45;margin:8px 0}
+.fill u{display:inline-block;min-width:80px;border-bottom:4px dashed var(--lit);text-decoration:none}
+/* chords */
+.chords{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.cc{background:#fff;border-radius:20px;box-shadow:var(--sh);padding:12px;text-align:center}
+.cc h3{margin:0;font-size:28px}
+.cc svg{width:100%;max-width:150px;height:auto;display:block;margin:4px auto}
+.mini{display:flex;justify-content:center;gap:2px;margin-top:4px}
+.mini i{width:14px;height:34px;border:1px solid #bbb;border-radius:0 0 4px 4px;background:#fff;display:block}
+.mini i.on{background:var(--lit);border-color:var(--litD)}
+/* games */
+.q{font-size:21px;font-family:Fredoka;font-weight:600;margin:6px 0 12px;line-height:1.3}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{border:3px solid var(--line);background:#fff;border-radius:18px;padding:11px;font:600 19px Fredoka;cursor:pointer;min-height:58px;color:var(--ink)}
+.opt.big{font-size:36px}
+.opt.right{border-color:var(--ok);background:#E7F9EE}.opt.wrong{border-color:var(--bad);background:#FFECEE}
+.staff{width:100%;max-width:260px;height:110px;display:block;margin:0 auto 6px}
+.figs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0 12px}
+.figs svg{width:56px;height:80px}
+.simon{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;background:#2D3748;padding:7px;border-radius:18px;margin-top:10px}
+/* reading */
+.stories{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.st{border:3px solid var(--line);background:#fff;border-radius:20px;padding:12px;text-align:left;cursor:pointer;color:var(--ink);font-family:Nunito}
+.st em{font-style:normal;font-size:34px;display:block}
+.st b{font:600 17px/1.2 Fredoka;display:block}
+.st span{font-size:13px;color:var(--mut)}
+.st[aria-pressed=true]{border-color:var(--lit);background:#F7F1FF}
+.story p{font-size:20px;line-height:1.75;margin:0 0 12px}
+.story p button{border:0;background:#E6FAF7;border-radius:10px;width:34px;height:34px;margin-right:6px;cursor:pointer;vertical-align:2px}
+.timer{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#FFF8DC;border-radius:18px;padding:12px;margin:10px 0}
+.timer b{font:700 28px Fredoka;font-variant-numeric:tabular-nums}
+.gl{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
+.gl span{background:#F3EBFF;border-radius:10px;padding:4px 10px;font-size:15px}
+/* writing */
+.board{position:relative;background:#fff;border-radius:24px;box-shadow:var(--sh);overflow:hidden;height:300px;touch-action:none}
+.board canvas{position:absolute;inset:0;width:100%;height:100%}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.tile{min-width:50px;height:54px;padding:0 12px;border-radius:14px;border:3px solid var(--line);background:#FFF8DC;font:600 22px Fredoka;cursor:pointer;color:var(--ink)}
+.tile:disabled{opacity:.25}
+.built{min-height:64px;border-bottom:5px solid var(--lit);font:600 24px Fredoka;padding:10px 4px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.slots{display:flex;gap:6px;flex-wrap:wrap;min-height:60px}
+.slots i{width:48px;height:54px;border-bottom:5px solid var(--lit);display:grid;place-items:center;font:700 26px Fredoka;font-style:normal}
+.entries{display:grid;gap:10px;margin-top:12px}
+.entries div{background:#FFFBEA;border-radius:14px;padding:10px 14px;font-size:16px}
+.entries small{color:var(--mut);display:block}
+/* english */
+.mj{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.mjc{border:0;text-align:left;cursor:pointer;border-radius:20px;padding:14px;color:#fff;min-height:120px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--sh);font-family:Nunito}
+.mjc h3{font-size:22px;margin:0;color:#fff}
+.mjc p{margin:4px 0 0;font-size:14px;opacity:.95}
+.mjc[aria-pressed=true]{outline:5px solid var(--star);outline-offset:3px}
+.voc{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;margin:10px 0 16px}
+.vc{border:3px solid var(--line);background:#fff;border-radius:18px;padding:10px 6px;text-align:center;cursor:pointer;color:var(--ink)}
+.vc em{font-style:normal;font-size:38px;display:block;line-height:1.2}
+.vc b{font:600 19px Fredoka;display:block}
+.vc span{font-size:13px;color:var(--mut)}
+.lyr p{margin:0 0 6px;font:500 20px/1.5 Fredoka}
+.lyr span{cursor:pointer;border-radius:8px;padding:0 2px}
+.lyr span:hover{background:#FFF3C4}
+.lyr span.found{background:var(--ok);color:#fff}
+/* football */
+.pitch{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--sh);aspect-ratio:16/10;background:#3cb85c}
+.pitch svg{position:absolute;inset:0;width:100%;height:100%}
+#ball{transition:transform .7s cubic-bezier(.2,.7,.3,1)}
+#keeper{transition:transform .5s ease-out}
+.score{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-family:Fredoka;font-size:20px;font-weight:700}
+.score .s{background:#fff;border-radius:14px;padding:6px 12px;box-shadow:var(--sh)}
+.dots{display:flex;gap:6px}
+.dots i{width:16px;height:16px;border-radius:50%;background:var(--line);display:block}
+.dots i.g{background:var(--ok)}.dots i.x{background:var(--bad)}
+.gol{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) scale(0);font:700 clamp(36px,8vw,80px) Fredoka;color:#fff;text-shadow:0 4px 0 var(--grassD),0 0 20px rgba(0,0,0,.3);transition:transform .35s;pointer-events:none;white-space:nowrap}
+.gol.show{transform:translate(-50%,-50%) scale(1)}
+.bracket{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.bracket span{background:#fff;border:3px solid var(--line);border-radius:14px;padding:6px 12px;font:600 16px Fredoka}
+.bracket span.cur{border-color:var(--org)}.bracket span.won{border-color:var(--ok);background:#E7F9EE}.bracket span.lost{border-color:var(--bad)}
+/* footer progress */
+.prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:26px}
+.prog div{background:#fff;border-radius:16px;padding:10px 14px;box-shadow:var(--sh);font:600 16px Fredoka}
+.prog b{font-size:22px;display:block}
+.pdf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:#F3EBFF;border-radius:24px;padding:18px;margin-top:18px}
+.pdf .ico{width:84px;height:104px;background:#fff;border-radius:10px;box-shadow:var(--sh);display:grid;place-items:center;font:700 32px Fredoka;color:var(--lit)}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:9}
+@media(max-width:600px){#songChips,#storyList{flex-wrap:nowrap;overflow-x:auto;display:flex;padding-bottom:4px}#storyList .st{flex:0 0 150px}#songChips .chip{flex:0 0 auto}.song{max-height:48vh;overflow-y:auto;padding:4px}.key{height:112px;font-size:12px}.key span{font-size:10px}.nt{width:38px;height:34px;font-size:11px}.sy{min-width:40px}.opts{grid-template-columns:minmax(0,1fr)}.pdf,.acc{grid-template-columns:minmax(0,1fr)}.pdf .ico{display:none}.story p{font-size:18px}.cfg{grid-template-columns:auto repeat(3,minmax(0,1fr));font-size:13px}}
+</style>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Zona de Aventuras de Julián</h1>
+        <p class="sub">Música, lectura, escritura, inglés y fútbol · nivel 7 años</p>
+      </div>
+      <div class="hud">
+        <button class="pill" id="snd" aria-pressed="true">🔊 Sonido</button>
+        <span class="pill" id="stars" aria-live="polite">⭐ 0</span>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab" role="tab" data-t="musica" aria-selected="true">🎹 Música</button>
+      <button class="tab" role="tab" data-t="lectura" aria-selected="false">📖 Lectura</button>
+      <button class="tab" role="tab" data-t="escritura" aria-selected="false">✏️ Escritura</button>
+      <button class="tab" role="tab" data-t="english" aria-selected="false">🇺🇸 English</button>
+      <button class="tab" role="tab" data-t="futbol" aria-selected="false">⚽ Copa de penaltis</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<!-- ======================= MÚSICA ======================= -->
+<section id="musica" class="page">
+  <h2>Lee, canta y toca</h2>
+  <p class="intro">Cada sílaba tiene su nota de color y arriba va el acorde. Escoge tu instrumento: piano, guitarra o acordeón.</p>
+  <div class="seg" data-seg="m"><button aria-pressed="true" data-p="m-songs">🎵 Canciones</button><button aria-pressed="false" data-p="m-chords">🎸 Acordes</button><button aria-pressed="false" data-p="m-ear">👂 Oído</button><button aria-pressed="false" data-p="m-rhythm">🥁 Ritmo</button></div>
+
+  <div id="m-songs" class="sp">
+    <div class="chips" id="songChips"></div>
+    <div class="grid2">
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><h3 id="songTitle" style="margin:0"></h3><span id="songTag" class="note" style="margin:0"></span></div>
+        <div class="song" id="songView"></div>
+        <div class="row">
+          <button class="btn" id="playSong">▶ Escuchar</button>
+          <button class="btn o" id="readSong">🗣️ Leer letra</button>
+          <button class="btn p" id="followSong">🎯 Tócala tú</button>
+        </div>
+        <div class="seg inst" data-seg="inst" style="margin-top:14px"><button aria-pressed="true" data-p="i-piano">🎹 Piano</button><button aria-pressed="false" data-p="i-guitar">🎸 Guitarra</button><button aria-pressed="false" data-p="i-acc">🪗 Acordeón</button></div>
+        <div id="i-piano" class="sp"><div class="piano" id="piano"></div></div>
+        <div id="i-guitar" class="sp" hidden><div class="fret" id="fret"></div><p class="note">La 1ª cuerda (la más delgada) va arriba. "0" es la cuerda al aire. Toca los círculos de color.</p></div>
+        <div id="i-acc" class="sp" hidden>
+          <div class="acc"><div class="big" id="accBig">Do<br>C</div><div><p class="bel" id="accBtn">Configura tu acordeón abajo 👇</p><p id="accLeft">Mano izquierda: bajo y acorde de C</p><div class="row" style="margin-top:8px"><button class="btn g" id="accDone">✔ La toqué</button><button class="btn ghost" id="accHear">🔊 Oír nota</button></div></div></div>
+          <details id="accCfgBox"><summary>⚙️ Configura mi acordeón (para papá o mamá)</summary>
+            <p class="note">Cada acordeón de botones tiene su botonera según el tono. Escribe para cada nota el botón, la fila y si suena abriendo o cerrando el fuelle. Se guarda en este dispositivo.</p>
+            <div class="cfg" id="accCfg"></div>
+          </details>
+        </div>
+        <p class="msg" id="pianoMsg"></p>
+      </div>
+      <div class="card">
+        <h3>¿Qué palabra falta?</h3>
+        <div class="fill" id="fillLine"></div>
+        <div class="row"><input type="text" id="fillIn" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Palabra que falta"><button class="btn p" id="fillOk">Revisar</button></div>
+        <div class="row" style="margin-top:10px"><button class="btn ghost" id="fillSay">🔊 Línea</button><button class="btn ghost" id="fillNext">Otra →</button></div>
+        <p class="msg" id="fillMsg"></p>
+        <hr style="border:0;border-top:2px dashed var(--line);margin:14px 0">
+        <h3>¿Qué nota falta?</h3>
+        <p class="note" style="margin-top:0">Escucha y escoge la nota escondida.</p>
+        <div class="fill" id="noteLine"></div>
+        <div class="opts" id="noteOpts"></div>
+        <p class="msg" id="noteMsg"></p>
+        <p class="note">"Mi balón", "¡Navidad!" y "Canta, guitarra" son letras nuevas hechas para Julián con melodías tradicionales. "Martinillo" es la versión tradicional en español de "Are You Sleeping".</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="m-chords" class="sp" hidden>
+    <p class="intro">Un acorde son varias notas sonando juntas. En la guitarra el número es el dedo (1 índice, 2 medio, 3 anular); la X no se toca y el 0 va al aire. En el piano se tocan las teclas moradas. En el acordeón, la mano izquierda busca el bajo y el acorde con el mismo nombre.</p>
+    <div class="chords" id="chordCards"></div>
+    <div class="card" style="margin-top:18px">
+      <h3>¿Qué acorde suena?</h3>
+      <div class="row"><button class="btn" id="chPlay">🔊 Escuchar acorde</button><span class="note" style="margin:0">¿Mayor o menor? ¿Cuál es?</span></div>
+      <div class="opts" id="chOpts" style="margin-top:10px"></div>
+      <p class="msg" id="chMsg"></p>
+    </div>
+  </div>
+
+  <div id="m-ear" class="sp" hidden>
+    <div class="grid2e">
+      <div class="card">
+        <h3>Repite la melodía 🦜</h3>
+        <p class="note" style="margin-top:0">Escucha y repite en el piano. Cada vez es una nota más larga.</p>
+        <div class="row"><button class="btn" id="simStart">▶ Empezar</button><b id="simLvl" style="font-family:Fredoka;font-size:20px">Nivel 1</b></div>
+        <div class="simon" id="simon"></div>
+        <p class="msg" id="simMsg"></p>
+      </div>
+      <div class="card">
+        <h3>¿Sube, baja o se repite?</h3>
+        <p class="note" style="margin-top:0">Escucha dos notas.</p>
+        <button class="btn" id="udPlay">🔊 Escuchar</button>
+        <div class="opts" id="udOpts" style="margin-top:10px"><button class="opt" data-v="up">⬆️ Sube</button><button class="opt" data-v="down">⬇️ Baja</button><button class="opt" data-v="same">➡️ Igual</button></div>
+        <p class="msg" id="udMsg"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="m-rhythm" class="sp" hidden>
+    <div class="grid2e">
+      <div class="card">
+        <h3>Las figuras musicales</h3>
+        <div class="figs" id="figRef"></div>
+        <p class="note" id="figTxt" style="text-align:center">Redonda 4 tiempos · Blanca 2 · Negra 1 · Dos corcheas 1</p>
+        <div class="row" style="justify-content:center;margin-top:10px"><button class="btn ghost" id="figPlay">🔊 Escuchar y contar 1-2-3-4</button></div>
+      </div>
+      <div class="card">
+        <h3 id="rhQ">¿Cuántos tiempos suman?</h3>
+        <div class="figs" id="rhFigs"></div>
+        <div class="opts" id="rhOpts"></div>
+        <div class="row" style="margin-top:10px"><button class="btn ghost" id="rhHear">🔊 Escuchar ritmo</button></div>
+        <p class="msg" id="rhMsg"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= LECTURA ======================= -->
+<section id="lectura" class="page" hidden>
+  <h2>Cuentos para leer</h2>
+  <p class="intro">Lee en voz alta con el cronómetro, toca 🔊 si una parte es difícil y responde las preguntas. Seis cuentos en español y tres en inglés.</p>
+  <div class="stories" id="storyList"></div>
+  <div class="grid2">
+    <div class="card story">
+      <h3 id="stTitle"></h3>
+      <div class="timer"><button class="btn o" id="tmBtn">⏱ Empezar a leer</button><b id="tmVal">0:00</b><span id="tmRes" class="note" style="margin:0"></span></div>
+      <div id="stBody"></div>
+      <div class="gl" id="stGl"></div>
+    </div>
+    <div class="card">
+      <h3>Preguntas</h3>
+      <div id="stQ"></div>
+      <p class="msg" id="stMsg"></p>
+      <div id="stHist" class="note"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= ESCRITURA ======================= -->
+<section id="escritura" class="page" hidden>
+  <h2>Suelta la mano</h2>
+  <p class="intro">Primero en la pantalla, después a lápiz en el cuadernillo.</p>
+  <div class="seg" data-seg="w"><button aria-pressed="true" data-p="w-trace">✍️ Trazo</button><button aria-pressed="false" data-p="w-order">🧩 Ordena</button><button aria-pressed="false" data-p="w-trab">🚂 Trabadas</button><button aria-pressed="false" data-p="w-orto">🔍 Ortografía</button><button aria-pressed="false" data-p="w-diary">📔 Mi diario</button><button aria-pressed="false" data-p="w-dict">🎧 Dictado</button></div>
+
+  <div id="w-trace" class="sp">
+    <div class="chips" id="trChips"></div>
+    <div class="board" id="board"><canvas id="guide"></canvas><canvas id="ink"></canvas></div>
+    <div class="row" style="margin-top:12px"><button class="btn ghost" id="trSay">🔊 Escuchar</button><button class="btn ghost" id="trClear">↺ Borrar</button><button class="btn g" id="trDone">✔ ¡Terminé!</button></div>
+  </div>
+
+  <div id="w-order" class="sp" hidden>
+    <div class="card">
+      <h3>Ordena la oración</h3>
+      <p class="note" style="margin-top:0">Toca las palabras en orden. Empieza con mayúscula y termina con punto.</p>
+      <div class="built" id="orBuilt"></div>
+      <div class="tiles" id="orTiles"></div>
+      <div class="row"><button class="btn ghost" id="orReset">↺ Borrar</button><button class="btn ghost" id="orSay">🔊 Pista</button><button class="btn p" id="orNext">Otra →</button></div>
+      <p class="msg" id="orMsg"></p>
+    </div>
+  </div>
+
+  <div id="w-trab" class="sp" hidden>
+    <div class="card">
+      <h3>Sílabas trabadas</h3>
+      <p class="note" style="margin-top:0">Dos consonantes juntas que suenan pegaditas, como un tren: tr, bl, pl, gr…</p>
+      <div style="font-size:64px;text-align:center" id="tbEmoji"></div>
+      <div class="fill" id="tbWord" style="text-align:center;font-size:34px"></div>
+      <div class="opts" id="tbOpts"></div>
+      <div class="row" style="margin-top:10px"><button class="btn ghost" id="tbSay">🔊 Escuchar</button></div>
+      <p class="msg" id="tbMsg"></p>
+    </div>
+  </div>
+
+  <div id="w-orto" class="sp" hidden>
+    <div class="grid2e">
+      <div class="card">
+        <h3>¿Cuál está bien escrita?</h3>
+        <p class="note" style="margin-top:0" id="otRule"></p>
+        <div class="opts" id="otOpts" style="margin-top:10px"></div>
+        <p class="msg" id="otMsg"></p>
+      </div>
+      <div class="card">
+        <h3>Reglas de oro</h3>
+        <p>🅼 Antes de <b>p</b> y <b>b</b> se escribe <b>m</b>: ta<b>m</b>bor, ca<b>m</b>pana, sie<b>m</b>pre.</p>
+        <p>🔠 Mayúscula al empezar una oración y en los nombres: <b>J</b>ulián, <b>M</b>ontería, <b>C</b>olombia.</p>
+        <p>⚫ Toda oración termina con punto.</p>
+        <p>❓ Las preguntas llevan ¿ al inicio y ? al final.</p>
+        <p>🎵 gue, gui: la u no suena: <b>gui</b>tarra, ju<b>gue</b>te.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="w-diary" class="sp" hidden>
+    <div class="grid2">
+      <div class="card">
+        <h3>Mi diario</h3>
+        <p class="q" id="diPrompt"></p>
+        <textarea id="diText" aria-label="Escribe en tu diario"></textarea>
+        <div class="row" style="margin-top:10px"><button class="btn ghost" id="diNew">Otro tema</button><button class="btn g" id="diSave">💾 Guardar</button></div>
+        <p class="msg" id="diMsg"></p>
+      </div>
+      <div class="card">
+        <h3>Lo que he escrito</h3>
+        <p class="note" style="margin-top:0">Se guarda solo en este dispositivo.</p>
+        <div class="entries" id="diList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="w-dict" class="sp" hidden>
+    <div class="card">
+      <h3>Dictado</h3>
+      <div class="seg" data-seg="dl" style="margin-bottom:10px"><button aria-pressed="true" data-v="1">Palabras</button><button aria-pressed="false" data-v="2">Trabadas</button><button aria-pressed="false" data-v="3">Oraciones</button><button aria-pressed="false" data-v="4">English</button></div>
+      <div class="row"><button class="btn" id="dcPlay">🔊 Dictar</button><input type="text" id="dcIn" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Escribe lo que escuchas"><button class="btn p" id="dcOk">Revisar</button></div>
+      <p class="msg" id="dcMsg"></p>
+    </div>
+  </div>
+
+  <div class="pdf">
+    <div class="ico">PDF</div>
+    <div>
+      <h3 style="margin:0">Cuadernillo para imprimir</h3>
+      <p style="margin:4px 0 0">25 hojas para escribir a lápiz: palabras y oraciones, trabadas, ortografía, canciones para copiar, cuentos con preguntas, notas, figuras, acordes, carta al Niño Dios, diario y dictado.</p>
+      <a class="btn p" style="margin-top:8px" href="cuadernillo_escritura.pdf" target="_blank" rel="noopener">📄 Abrir cuadernillo</a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= ENGLISH ======================= -->
+<section id="english" class="page" hidden>
+  <h2>English time</h2>
+  <div class="seg" data-seg="e"><button aria-pressed="true" data-p="e-mj">🕺 Michael Jackson</button><button aria-pressed="false" data-p="e-xmas">🎄 Christmas songs</button><button aria-pressed="false" data-p="e-gram">🧱 Sentences</button></div>
+
+  <div id="e-mj" class="sp">
+    <p class="intro">Escucha cada canción con papá en YouTube (aquí no ponemos la letra) y aprende sus palabras clave.</p>
+    <div class="mj" id="mjCards"></div>
+    <div class="grid2">
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><h3 id="mjTitle" style="margin:0"></h3><a id="mjYT" class="btn ghost" href="#" target="_blank" rel="noopener">▶ YouTube</a></div>
+        <p class="note" id="mjNote"></p>
+        <div class="voc" id="mjVoc"></div>
+        <h3>Listen and tap 👂</h3>
+        <div class="row"><button class="btn" id="ltPlay">🔊 Listen</button></div>
+        <div class="opts" id="ltOpts" style="margin-top:10px"></div>
+        <p class="msg" id="ltMsg"></p>
+      </div>
+      <div class="card">
+        <h3>Spell it ✏️</h3>
+        <div style="font-size:54px;text-align:center" id="spEmoji"></div>
+        <div class="slots" id="spSlots"></div>
+        <div class="tiles" id="spTiles"></div>
+        <div class="row"><button class="btn ghost" id="spSay">🔊</button><button class="btn ghost" id="spReset">↺</button><button class="btn p" id="spNext">Next →</button></div>
+        <p class="msg" id="spMsg"></p>
+        <hr style="border:0;border-top:2px dashed var(--line);margin:14px 0">
+        <h3>Complete the sentence</h3>
+        <p class="q" id="csQ"></p>
+        <div class="opts" id="csOpts"></div>
+        <p class="msg" id="csMsg"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="e-xmas" class="sp" hidden>
+    <div class="chips" id="xChips"></div>
+    <div class="grid2">
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><h3 id="xTitle" style="margin:0"></h3><button class="btn o" id="xRead">🗣️ Read aloud</button></div>
+        <div class="lyr" id="xLyr" style="margin-top:10px"></div>
+      </div>
+      <div class="card">
+        <h3>Find the word 🔎</h3>
+        <p class="q" id="xFind"></p>
+        <p class="note" style="margin-top:0">Busca la palabra en la canción y tócala.</p>
+        <p class="msg" id="xMsg"></p>
+        <h3 style="margin-top:14px">Christmas words</h3>
+        <div class="voc" id="xVoc"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="e-gram" class="sp" hidden>
+    <div class="card" style="max-width:720px">
+      <h3>Choose the right word</h3>
+      <p class="note" style="margin-top:0" id="grHint"></p>
+      <p class="q" id="grQ" style="font-size:26px"></p>
+      <div class="opts" id="grOpts"></div>
+      <div class="row" style="margin-top:10px"><button class="btn ghost" id="grSay">🔊 Listen</button></div>
+      <p class="msg" id="grMsg"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FÚTBOL ======================= -->
+<section id="futbol" class="page" hidden>
+  <h2>Copa de penaltis</h2>
+  <p class="intro">Cada respuesta buena es un gol. Necesitas 3 goles de 5 para pasar de ronda. En la Copa, Colombia juega contra Ecuador, Argentina y Brasil, y cada partido es más difícil.</p>
+  <div class="seg" data-seg="f"><button aria-pressed="true" data-v="copa">🏆 Modo Copa</button><button aria-pressed="false" data-v="1">Fácil</button><button aria-pressed="false" data-v="2">Medio</button><button aria-pressed="false" data-v="3">Difícil</button></div>
+  <div class="grid2">
+    <div>
+      <div class="bracket" id="bracket"></div>
+      <div class="score"><span class="s">🇨🇴 Julián <b id="scJ">0</b></span><div class="dots" id="dots"></div><span class="s"><span id="rivalF">🧤</span> Portero <b id="scP">0</b></span></div>
+      <div class="pitch">
+        <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><pattern id="net" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M0 0L16 16M16 0L0 16" stroke="#fff" stroke-opacity=".45" stroke-width="1.4"/></pattern></defs>
+          <rect width="640" height="400" fill="#3cb85c"/>
+          <g fill="#35a852"><rect width="640" height="60"/><rect y="120" width="640" height="60"/><rect y="240" width="640" height="60"/><rect y="360" width="640" height="40"/></g>
+          <path d="M40 250H600M150 250V330H490V250" stroke="#fff" stroke-width="5" fill="none" stroke-opacity=".9"/>
+          <ellipse cx="320" cy="345" rx="6" ry="3" fill="#fff"/>
+          <rect x="150" y="70" width="340" height="180" fill="url(#net)"/>
+          <path d="M150 250V70H490V250" stroke="#fff" stroke-width="10" fill="none" stroke-linejoin="round"/>
+          <g id="keeper">
+            <ellipse cx="320" cy="252" rx="34" ry="7" fill="#000" opacity=".18"/>
+            <rect x="304" y="196" width="32" height="56" rx="12" id="kShirt" fill="#FFA41B"/>
+            <rect x="306" y="230" width="28" height="22" rx="6" fill="#2D3748"/>
+            <circle cx="320" cy="180" r="17" fill="#C68B59"/>
+            <path d="M303 175a17 17 0 0 1 34 0z" fill="#2D3748"/>
+            <rect x="268" y="196" width="40" height="13" rx="6" class="kArm" fill="#FFA41B" transform="rotate(-20 304 200)"/>
+            <rect x="332" y="196" width="40" height="13" rx="6" class="kArm" fill="#FFA41B" transform="rotate(20 336 200)"/>
+            <circle cx="266" cy="184" r="10" fill="#20BF55"/><circle cx="374" cy="184" r="10" fill="#20BF55"/>
+          </g>
+          <g id="ball">
+            <ellipse cx="320" cy="352" rx="20" ry="5" fill="#000" opacity=".2"/>
+            <circle cx="320" cy="334" r="18" fill="#fff" stroke="#2D3748" stroke-width="2"/>
+            <path d="M320 326l7 5-3 8h-8l-3-8z" fill="#2D3748"/>
+          </g>
+        </svg>
+        <div class="gol" id="golTxt">¡GOOOL!</div>
+      </div>
+    </div>
+    <div class="card">
+      <div id="qBox"></div>
+      <p class="msg" id="qMsg"></p>
+      <div class="row"><button class="btn g" id="qNext" hidden>Siguiente tiro →</button></div>
+    </div>
+  </div>
+</section>
+
+<div class="prog" id="prog"></div>
+</main>
+<canvas class="conf" id="conf"></canvas>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const setMsg=(id,ok,txt)=>{const m=$(id);m.className='msg '+(ok===null?'':ok?'ok':'no');m.textContent=txt};
+
+/* ---------- sonido, voz, estrellas ---------- */
+let soundOn=true,ac=null;
+const AREAS={musica:'🎹 Música',lectura:'📖 Lectura',escritura:'✏️ Escritura',english:'🇺🇸 English',futbol:'⚽ Fútbol'};
+let stars=store.get('zonaAventurasStars2',{musica:0,lectura:0,escritura:0,english:0,futbol:0});
+const total=()=>Object.values(stars).reduce((a,b)=>a+b,0);
+function showStars(){$('#stars').textContent='⭐ '+total();$('#prog').innerHTML=Object.entries(AREAS).map(([k,v])=>`<div>${v}<b>⭐ ${stars[k]||0}</b></div>`).join('')}
+showStars();
+function addStars(n,area){stars[area]=(stars[area]||0)+n;store.set('zonaAventurasStars2',stars);showStars();confetti()}
+$('#snd').onclick=()=>{soundOn=!soundOn;$('#snd').textContent=soundOn?'🔊 Sonido':'🔇 Silencio';$('#snd').setAttribute('aria-pressed',soundOn);if(!soundOn)try{speechSynthesis.cancel()}catch(e){}};
+function say(t,lang){if(!soundOn)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang==='en'?'en-US':'es-ES';u.rate=lang==='en'?.8:.9;const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith(u.lang.slice(0,2)));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function tone(f,d=.45,when=0,vol=.3){if(!soundOn)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t=ac.currentTime+when,o=ac.createOscillator(),o2=ac.createOscillator(),g=ac.createGain();o.type='triangle';o2.type='sine';o.frequency.value=f;o2.frequency.value=f*2;o.connect(g);o2.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o2.start(t);o.stop(t+d+.05);o2.stop(t+d+.05)}catch(e){}}
+function click(when,acc){tone(acc?1200:800,.06,when,.25)}
+const beep=ok=>ok?[523,659,784].forEach((f,i)=>tone(f,.22,i*.08)):tone(185,.35);
+
+/* ---------- navegación ---------- */
+const PAGES=['musica','lectura','escritura','english','futbol'];
+function openPage(t){$$('.tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));$$('.page').forEach(s=>s.hidden=s.id!==t);if(t==='escritura')setTimeout(sizeBoard,30);try{history.replaceState(null,'','#'+t)}catch(e){}}
+$$('.tab').forEach(b=>b.onclick=()=>openPage(b.dataset.t));
+$$('.seg[data-seg]').forEach(seg=>seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!seg.contains(b))return;[...seg.children].forEach(x=>x.setAttribute('aria-pressed',x===b));if(b.dataset.p){[...seg.children].forEach(x=>{const p=document.getElementById(x.dataset.p);if(p)p.hidden=x!==b});if(b.dataset.p==='w-trace')setTimeout(sizeBoard,30)}seg.dispatchEvent(new CustomEvent('segchange',{detail:b}))}));
+
+/* ---------- notas e instrumentos ---------- */
+const N={G3:{es:'Sol',l:'G',f:196,c:'#3BC9DB'},A3:{es:'La',l:'A',f:220,c:'#74A0FF'},B3:{es:'Si',l:'B',f:246.94,c:'#B197FC'},C:{es:'Do',l:'C',f:261.63,c:'#FF6B6B'},D:{es:'Re',l:'D',f:293.66,c:'#FFA94D'},E:{es:'Mi',l:'E',f:329.63,c:'#FFD43B'},F:{es:'Fa',l:'F',f:349.23,c:'#69DB7C'},G:{es:'Sol',l:'G',f:392,c:'#3BC9DB'},A:{es:'La',l:'A',f:440,c:'#74A0FF'},B:{es:'Si',l:'B',f:493.88,c:'#B197FC'},C5:{es:'Do',l:'C',f:523.25,c:'#FF8787'}};
+const KEYS=['G3','A3','B3','C','D','E','F','G','A','B','C5'];
+const nlab=n=>N[n].es+(n.endsWith('3')?' grave':n==='C5'?' agudo':'');
+const GTR={G3:[6,3],A3:[5,0],B3:[5,2],C:[5,3],D:[4,0],E:[4,2],F:[4,3],G:[3,0],A:[3,2],B:[2,0],C5:[2,1]};
+const OPEN={1:659.26,2:493.88,3:392,4:293.66,5:220,6:164.81};
+const L=(syl,notes,text,ch)=>({syl,notes:notes.split(' '),text,ch:ch.split(' ')});
+const SONGS=[
+ {t:'Hot Cross Buns',lang:'en',lv:1,tag:'Inglés · tradicional',lines:[L(['Hot','cross','buns!'],'E D C','Hot cross buns!','C G C'),L(['Hot','cross','buns!'],'E D C','Hot cross buns!','C G C'),L(['One','a','pen','ny,','two','a','pen','ny,'],'C C C C D D D D','One a penny, two a penny,','C G'),L(['Hot','cross','buns!'],'E D C','Hot cross buns!','C G C')]},
+ {t:'Mary Had a Little Lamb',lang:'en',lv:1,tag:'Inglés · tradicional',lines:[L(['Ma','ry','had','a','lit','tle','lamb,'],'E D C D E E E','Mary had a little lamb,','C'),L(['lit','tle','lamb,','lit','tle','lamb,'],'D D D E G G','little lamb, little lamb,','G C'),L(['Ma','ry','had','a','lit','tle','lamb,'],'E D C D E E E','Mary had a little lamb,','C'),L(['its','fleece','was','white','as','snow.'],'E D D E D C','its fleece was white as snow.','G C')]},
+ {t:'Twinkle, Twinkle, Little Star',lang:'en',lv:1,tag:'Inglés · tradicional',lines:[L(['Twin','kle,','twin','kle,','lit','tle','star,'],'C C G G A A G','Twinkle, twinkle, little star,','C F C'),L(['How','I','won','der','what','you','are!'],'F F E E D D C','How I wonder what you are!','F C G C'),L(['Up','a','bove','the','world','so','high,'],'G G F F E E D','Up above the world so high,','C F C G'),L(['Like','a','dia','mond','in','the','sky.'],'G G F F E E D','Like a diamond in the sky.','C F C G'),L(['Twin','kle,','twin','kle,','lit','tle','star,'],'C C G G A A G','Twinkle, twinkle, little star,','C F C'),L(['How','I','won','der','what','you','are!'],'F F E E D D C','How I wonder what you are!','F C G C')]},
+ {t:'Mi balón',lang:'es',lv:1,tag:'Español · letra nueva, melodía de Twinkle',lines:[L(['Mi','ba','lón,','mi','gran','ba','lón,'],'C C G G A A G','Mi balón, mi gran balón,','C F C'),L(['rue','da,','rue','da','sin','pa','rar.'],'F F E E D D C','rueda, rueda sin parar.','F C G C'),L(['Pa','so,','pa','so,','chu','to','ya,'],'G G F F E E D','Paso, paso, chuto ya,','C F C G'),L(['va','mos','to','dos','a','ju','gar.'],'G G F F E E D','vamos todos a jugar.','C F C G'),L(['Mi','ba','lón,','mi','gran','ba','lón,'],'C C G G A A G','Mi balón, mi gran balón,','C F C'),L(['¡Gol,','gol,','gol!','¡A','ce','le','brar!'],'F F E E D D C','¡Gol, gol, gol! ¡A celebrar!','F C G C')]},
+ {t:'Are You Sleeping?',lang:'en',lv:2,tag:'Inglés · tradicional, un solo acorde',lines:[L(['Are','you','sleep','ing?'],'C D E C','Are you sleeping?','C'),L(['Are','you','sleep','ing?'],'C D E C','Are you sleeping?','C'),L(['Bro','ther','John?'],'E F G','Brother John?','C'),L(['Bro','ther','John?'],'E F G','Brother John?','C'),L(['Mor','ning','bells','are','ring','ing,'],'G A G F E C','Morning bells are ringing,','C'),L(['Mor','ning','bells','are','ring','ing,'],'G A G F E C','Morning bells are ringing,','C'),L(['Ding,','dang,','dong.'],'C G3 C','Ding, dang, dong.','C'),L(['Ding,','dang,','dong.'],'C G3 C','Ding, dang, dong.','C')]},
+ {t:'Martinillo',lang:'es',lv:2,tag:'Español · tradicional, misma melodía',lines:[L(['Mar','ti','ni','llo,'],'C D E C','Martinillo,','C'),L(['Mar','ti','ni','llo,'],'C D E C','Martinillo,','C'),L(['¿dón','de es','tás?'],'E F G','¿dónde estás?','C'),L(['¿dón','de es','tás?'],'E F G','¿dónde estás?','C'),L(['To','ca','la','cam','pa','na,'],'G A G F E C','Toca la campana,','C'),L(['to','ca','la','cam','pa','na,'],'G A G F E C','toca la campana,','C'),L(['din,','don,','dan.'],'C G3 C','din, don, dan.','C'),L(['din,','don,','dan.'],'C G3 C','din, don, dan.','C')]},
+ {t:'Row, Row, Row Your Boat',lang:'en',lv:2,tag:'Inglés · tradicional',lines:[L(['Row,','row,','row','your','boat'],'C C C D E','Row, row, row your boat','C'),L(['gent','ly','down','the','stream.'],'E D E F G','gently down the stream.','C'),L(['Mer','ri','ly,','mer','ri','ly,','mer','ri','ly,','mer','ri','ly,'],'C5 C5 C5 G G G E E E C C C','Merrily, merrily, merrily, merrily,','C'),L(['life','is','but','a','dream.'],'G F E D C','life is but a dream.','G C')]},
+ {t:'Jingle Bells',lang:'en',lv:2,tag:'Inglés · villancico (coro)',lines:[L(['Jin','gle','bells,','jin','gle','bells,'],'E E E E E E','Jingle bells, jingle bells,','C'),L(['jin','gle','all','the','way!'],'E G C D E','jingle all the way!','C'),L(['Oh,','what','fun','it','is','to','ride'],'F F F F F E E','Oh, what fun it is to ride','F C'),L(['in','a','one','horse','o','pen','sleigh!'],'E E D D E D G','in a one-horse open sleigh!','D G')]},
+ {t:'¡Navidad!',lang:'es',lv:2,tag:'Español · letra nueva, melodía de Jingle Bells',lines:[L(['¡Na','vi','dad,','Na','vi','dad,'],'E E E E E E','¡Navidad, Navidad,','C'),L(['can','ta','mi','tam','bor!'],'E G C D E','canta mi tambor!','C'),L(['To','ca,','to','ca','mi','pia','no,'],'F F F F F E E','Toca, toca mi piano,','F C'),L(['can','ta','mos','con','mu','cho a','mor.'],'E E D D E D G','cantamos con mucho amor.','D G')]},
+ {t:'Joyful, Joyful',lang:'en',lv:3,tag:'Inglés · himno (Beethoven, letra de 1907)',lines:[L(['Joy','ful,','joy','ful,','we','a','dore','Thee,'],'E E F G G F E D','Joyful, joyful, we adore Thee,','C G'),L(['God','of','glo','ry,','Lord','of','love;'],'C C D E E D D','God of glory, Lord of love;','C G'),L(['Hearts','un','fold','like','flow\'rs','be','fore','Thee,'],'E E F G G F E D','Hearts unfold like flow\'rs before Thee,','C G'),L(['Op\'','ning','to','the','sun','a','bove.'],'C C D E D C C','Op\'ning to the sun above.','C G C')]},
+ {t:'Canta, guitarra',lang:'es',lv:3,tag:'Español · letra nueva, melodía del Himno de la alegría',lines:[L(['Can','ta,','can','ta,','mi','gui','ta','rra,'],'E E F G G F E D','Canta, canta, mi guitarra,','C G'),L(['sue','na,','sue','na','mi','tam','bor.'],'C C D E E D D','suena, suena mi tambor.','C G'),L(['Ju','lián','to','ca','su','pia','ni','to,'],'E E F G G F E D','Julián toca su pianito,','C G'),L(['can','ta','fuer','te','su','can','ción.'],'C C D E D C C','canta fuerte su canción.','C G C')]}
+];
+let song=SONGS[0],seq=[],seqLine=[],follow=-1,playing=false,inst='piano';
+$('#songChips').innerHTML=SONGS.map((s,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===0}">${s.lang==='en'?'🇺🇸':'🇨🇴'} ${esc(s.t)}<span class="lv lv${s.lv}">N${s.lv}</span></button>`).join('');
+$('#songChips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$$('#songChips .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));setSong(SONGS[+b.dataset.i])};
+function setSong(s){song=s;follow=-1;$('#songTitle').textContent=s.t;$('#songTag').textContent=s.tag;seq=[];seqLine=[];
+ $('#songView').innerHTML=s.lines.map((l,li)=>`<div class="ln"><div class="chd">🎸 ${l.ch.map(c=>`<span>${c}</span>`).join('')}</div>${l.syl.map((y,k)=>{seq.push(l.notes[k]);seqLine.push(li);const n=N[l.notes[k]];return `<div class="sy"><b>${esc(y)}</b><span class="nt" style="background:${n.c}">${n.es}<br>${n.l}${l.notes[k].endsWith('3')?'↓':l.notes[k]==='C5'?'↑':''}</span></div>`}).join('')}</div>`).join('');
+ setMsg('#pianoMsg',null,'');hint();updAcc();newFill();newNoteQ()}
+function renderPiano(el,keys){el.innerHTML=keys.map(k=>`<button class="key" data-n="${k}"><i style="background:${N[k].c}"></i>${N[k].es}<span>${N[k].l}${k.endsWith('3')?'↓':k==='C5'?'↑':''}</span></button>`).join('')}
+renderPiano($('#piano'),KEYS);
+/* guitarra */
+const NAMES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+function fretNote(s,f){const base={1:4,2:11,3:7,4:2,5:9,6:4}[s];return NAMES[(base+f)%12]}
+function renderFret(){const pos={};Object.entries(GTR).forEach(([n,[s,f]])=>pos[s+'-'+f]=n);
+ let h='<table><tr><th>Cuerda</th><th>0</th><th>1</th><th>2</th><th>3</th></tr>';
+ for(let s=1;s<=6;s++){h+=`<tr style="--sw:${1+s*.6}px">`;for(let f=0;f<=3;f++){const n=pos[s+'-'+f];h+=f===0?`<td><button data-s="${s}" data-f="0" class="${n?'has':''}" style="--c:${n?N[n].c:'transparent'};${n?'':'color:#F5E6CC'}">${n?N[n].es:s+'ª'}</button></td>`:`<td><button data-s="${s}" data-f="${f}" class="${n?'has':''}" style="--c:${n?N[n].c:'transparent'}">${n?N[n].es:fretNote(s,f)}</button></td>`}h+='</tr>'}
+ $('#fret').innerHTML=h+'</table>'}
+renderFret();
+/* acordeón */
+let accMap=store.get('zonaAcordeon',{});
+$('#accCfg').innerHTML='<b>Nota</b><b>Botón</b><b>Fila</b><b>Fuelle</b>'+KEYS.map(k=>`<span>${nlab(k)} (${N[k].l})</span><input type="text" inputmode="numeric" data-k="${k}" data-f="b" value="${esc((accMap[k]||{}).b||'')}" aria-label="Botón ${nlab(k)}"><select data-k="${k}" data-f="r" aria-label="Fila ${nlab(k)}">${['','1','2','3'].map(v=>`<option ${((accMap[k]||{}).r||'')===v?'selected':''}>${v}</option>`).join('')}</select><select data-k="${k}" data-f="d" aria-label="Fuelle ${nlab(k)}">${['','abre','cierra'].map(v=>`<option ${((accMap[k]||{}).d||'')===v?'selected':''}>${v}</option>`).join('')}</select>`).join('');
+$('#accCfg').addEventListener('change',e=>{const t=e.target;if(!t.dataset.k)return;accMap[t.dataset.k]=accMap[t.dataset.k]||{};accMap[t.dataset.k][t.dataset.f]=t.value.trim();store.set('zonaAcordeon',accMap);updAcc()});
+function updAcc(){const i=follow>=0?follow:0;const n=seq[i];if(!n)return;const m=accMap[n]||{};$('#accBig').style.background=N[n].c;$('#accBig').innerHTML=`${N[n].es}<br>${N[n].l}`;
+ $('#accBtn').textContent=m.b?`Botón ${m.b}${m.r?', fila '+m.r:''}${m.d?' · '+(m.d==='abre'?'⬅️➡️ abre':'➡️⬅️ cierra'):''}`:'Configura tu acordeón abajo 👇';
+ $('#accLeft').textContent='Mano izquierda: bajo y acorde de '+song.lines[seqLine[i]].ch[0]+' · sílaba "'+song.lines[seqLine[i]].syl[seq.slice(0,i).filter((_,k)=>seqLine[k]===seqLine[i]).length]+'"'}
+$('[data-seg=inst]').addEventListener('segchange',e=>{inst=e.detail.dataset.p.slice(2);hint();updAcc()});
+const sylEls=()=>$$('#songView .sy');
+function mark(i){sylEls().forEach((el,k)=>{el.classList.toggle('on',k===i);el.classList.toggle('done',follow>=0&&k<i)})}
+$('#playSong').onclick=()=>{if(playing)return;playing=true;follow=-1;hint();const step=.48;seq.forEach((n,i)=>{tone(N[n].f,.42,i*step);setTimeout(()=>mark(i),i*step*1000)});setTimeout(()=>{mark(-1);playing=false},seq.length*step*1000+200)};
+$('#readSong').onclick=()=>say(song.lines.map(l=>l.text).join(' '),song.lang);
+$('#followSong').onclick=()=>{follow=0;mark(0);hint();updAcc();setMsg('#pianoMsg',null,inst==='acc'?'Toca la nota en tu acordeón y pulsa ✔.':'Toca la nota que brilla. ¡Tú puedes!')};
+function hint(){$$('.key').forEach(k=>k.classList.toggle('next',follow>=0&&k.closest('#piano')&&k.dataset.n===seq[follow]));const g=GTR[seq[follow]];$$('#fret button').forEach(b=>b.classList.toggle('next',follow>=0&&!!g&&+b.dataset.s===g[0]&&+b.dataset.f===g[1]))}
+function advance(n){if(follow<0)return;if(n===seq[follow]){follow++;if(follow>=seq.length){follow=-1;mark(-1);hint();updAcc();setMsg('#pianoMsg',true,'¡Bravo, Julián! Tocaste toda la canción. +3 ⭐');addStars(3,'musica');say('¡Bravo Julián!','es');return}mark(follow);hint();updAcc()}else setMsg('#pianoMsg',false,`Casi… busca ${nlab(seq[follow])} (${N[seq[follow]].l})`)}
+$('#piano').onpointerdown=e=>{const k=e.target.closest('.key');if(!k)return;const n=k.dataset.n;tone(N[n].f);k.classList.add('hit');setTimeout(()=>k.classList.remove('hit'),180);advance(n)};
+$('#fret').onpointerdown=e=>{const b=e.target.closest('button');if(!b)return;const s=+b.dataset.s,f=+b.dataset.f;tone(OPEN[s]*2**(f/12));const n=Object.keys(GTR).find(k=>GTR[k][0]===s&&GTR[k][1]===f);if(follow>=0){if(n)advance(n);else setMsg('#pianoMsg',false,'Esa nota no está en la canción. Busca el círculo que brilla.')}};
+$('#accDone').onclick=()=>{if(follow<0){$('#followSong').click();return}tone(N[seq[follow]].f);advance(seq[follow])};
+$('#accHear').onclick=()=>tone(N[seq[follow>=0?follow:0]].f,.7);
+/* palabra que falta */
+let fillAns='',fillLn=null;
+function newFill(){const l=pick(song.lines);const words=l.text.split(' ');const cand=words.map((w,i)=>[w,i]).filter(([w])=>norm(w).length>=3);const [w,i]=pick(cand);fillAns=w.replace(/[¡!¿?,.;]/g,'');fillLn=l;
+ $('#fillLine').innerHTML=words.map((x,k)=>k===i?esc(x).replace(esc(fillAns),'<u>&nbsp;</u>'):esc(x)).join(' ');$('#fillIn').value='';setMsg('#fillMsg',null,'')}
+$('#fillSay').onclick=()=>say(fillLn.text,song.lang);$('#fillNext').onclick=newFill;
+const checkFill=()=>{const ok=norm($('#fillIn').value)===norm(fillAns);setMsg('#fillMsg',ok,ok?`¡Correcto! Se escribe "${fillAns}". +1 ⭐`:'Otra vez. Pista: empieza con "'+fillAns[0]+'" y tiene '+fillAns.length+' letras');beep(ok);if(ok){addStars(1,'musica');setTimeout(newFill,1600)}};
+$('#fillOk').onclick=checkFill;$('#fillIn').onkeydown=e=>{if(e.key==='Enter')checkFill()};
+/* nota que falta */
+let nq=null;
+function newNoteQ(){const li=Math.floor(Math.random()*song.lines.length),l=song.lines[li],k=Math.floor(Math.random()*l.notes.length);nq={l,k,ans:l.notes[k]};
+ $('#noteLine').innerHTML=l.syl.map((y,i)=>`<span style="display:inline-block;text-align:center;margin:0 3px"><small style="display:block;font:800 13px Nunito;color:${i===k?'var(--litD)':'var(--mut)'}">${i===k?'?':N[l.notes[i]].es}</small>${esc(y)}</span>`).join('');
+ const opts=shuf([nq.ans,...shuf(KEYS.filter(x=>N[x].es!==N[nq.ans].es)).slice(0,3)]);$('#noteOpts').innerHTML=opts.map(o=>`<button class="opt" data-n="${o}">${nlab(o)} (${N[o].l})</button>`).join('');setMsg('#noteMsg',null,'')}
+$('#noteOpts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const ok=b.dataset.n===nq.ans;b.classList.add(ok?'right':'wrong');tone(N[b.dataset.n].f);setMsg('#noteMsg',ok,ok?'¡Bien! +1 ⭐':'Escucha la línea con ▶ y vuelve a intentar');if(ok){addStars(1,'musica');setTimeout(newNoteQ,1300)}};
+$('#noteLine').onclick=()=>nq.l.notes.forEach((n,i)=>tone(N[n].f,.4,i*.45));
+setSong(SONGS[0]);
+
+/* ---------- acordes ---------- */
+const CH={C:{g:'x32010',f:'032100',p:['C','E','G'],t:'Do mayor'},F:{g:'xx3211',f:'003211',p:['F','A','C5'],t:'Fa mayor (fácil)'},G:{g:'320003',f:'210003',p:['G3','B3','D'],t:'Sol mayor'},Am:{g:'x02210',f:'002310',p:['A3','C','E'],t:'La menor'},G7:{g:'320001',f:'320001',p:['G3','B3','D','F'],t:'Sol séptima'},D:{g:'xx0232',f:'000132',p:null,t:'Re mayor',fr:[146.83,220,293.66,369.99]},Em:{g:'022000',f:'023000',p:['E','G','B'],t:'Mi menor'}};
+function chordSvg(c){const s=CH[c].g.split(''),fg=CH[c].f.split('');let h=`<svg viewBox="0 0 120 150" aria-label="Diagrama ${c}"><rect x="15" y="22" width="90" height="4" fill="#2D3748"/>`;
+ for(let i=0;i<6;i++)h+=`<line x1="${15+i*18}" x2="${15+i*18}" y1="24" y2="140" stroke="#888" stroke-width="${2.6-i*.3}"/>`;
+ for(let j=1;j<=4;j++)h+=`<line x1="15" x2="105" y1="${24+j*29}" y2="${24+j*29}" stroke="#bbb" stroke-width="2"/>`;
+ s.forEach((v,i)=>{const x=15+i*18;if(v==='x')h+=`<text x="${x}" y="16" text-anchor="middle" font-size="14" font-weight="800" fill="#FF4757">X</text>`;else if(v==='0')h+=`<circle cx="${x}" cy="11" r="5" fill="none" stroke="#2D3748" stroke-width="2"/>`;else h+=`<circle cx="${x}" cy="${24+(+v)*29-14.5}" r="9" fill="#7226C2"/><text x="${x}" y="${24+(+v)*29-10}" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${fg[i]}</text>`});
+ return h+'</svg>'}
+function strum(c){const d=CH[c];const fs=d.p?d.p.map(n=>N[n].f):d.fr;fs.forEach((f,i)=>tone(f,1.2,i*.06,.22))}
+$('#chordCards').innerHTML=Object.keys(CH).map(c=>`<div class="cc"><h3>${c}</h3><span class="note" style="margin:0">${CH[c].t}</span>${chordSvg(c)}<div class="mini">${KEYS.map(k=>`<i class="${CH[c].p&&CH[c].p.includes(k)?'on':''}" title="${nlab(k)}"></i>`).join('')}</div><p class="note">${CH[c].p?'Notas: '+CH[c].p.map(nlab).join(' · '):'Notas: Re · Fa# · La'}</p><button class="btn ghost" data-c="${c}" style="margin-top:6px">🔊 Oír</button></div>`).join('');
+$('#chordCards').onclick=e=>{const b=e.target.closest('[data-c]');if(b)strum(b.dataset.c)};
+let chAns='C';
+function newCh(){chAns=pick(['C','F','G','Am','Em']);$('#chOpts').innerHTML=['C','F','G','Am','Em'].map(c=>`<button class="opt" data-c="${c}">${c} · ${CH[c].t}</button>`).join('');setMsg('#chMsg',null,'')}
+$('#chPlay').onclick=()=>strum(chAns);
+$('#chOpts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const ok=b.dataset.c===chAns;b.classList.add(ok?'right':'wrong');setMsg('#chMsg',ok,ok?'¡Oído de músico! +2 ⭐':'Escucha otra vez. Los menores suenan más tristes.');if(ok){addStars(2,'musica');setTimeout(()=>{newCh();strum(chAns)},1400)}};
+newCh();
+
+/* ---------- oído ---------- */
+const SK=['C','D','E','F','G','A','B','C5'];
+renderPiano($('#simon'),SK);
+let sim=[],simI=0,simOn=false;
+function simPlay(){simOn=false;sim.forEach((n,i)=>{setTimeout(()=>{const k=$(`#simon .key[data-n="${n}"]`);k.classList.add('hit');tone(N[n].f,.4);setTimeout(()=>k.classList.remove('hit'),300)},i*600)});setTimeout(()=>{simOn=true;simI=0;setMsg('#simMsg',null,'Tu turno 🎹')},sim.length*600)}
+$('#simStart').onclick=()=>{sim=[pick(SK.slice(0,5)),pick(SK.slice(0,5))];$('#simLvl').textContent='Nivel 1';simPlay()};
+$('#simon').onpointerdown=e=>{const k=e.target.closest('.key');if(!k)return;tone(N[k.dataset.n].f);if(!simOn)return;
+ if(k.dataset.n===sim[simI]){simI++;if(simI===sim.length){simOn=false;const lv=sim.length-1;addStars(1,'musica');setMsg('#simMsg',true,`¡Perfecto! Nivel ${lv} superado +1 ⭐`);sim.push(pick(SK));$('#simLvl').textContent='Nivel '+(lv+1);setTimeout(simPlay,1300)}}
+ else{simOn=false;setMsg('#simMsg',false,`¡Uy! Llegaste al nivel ${sim.length-1}. Escucha otra vez…`);setTimeout(simPlay,1500)}};
+let ud=null;
+$('#udPlay').onclick=()=>{if(!ud){const a=pick(SK),r=Math.random();let b=r<.2?a:pick(SK.filter(x=>x!==a));ud={a,b,v:a===b?'same':N[b].f>N[a].f?'up':'down'};$$('#udOpts .opt').forEach(x=>x.className='opt');setMsg('#udMsg',null,'')}tone(N[ud.a].f,.5);tone(N[ud.b].f,.5,.6)};
+$('#udOpts').onclick=e=>{const b=e.target.closest('.opt');if(!b||!ud)return;const ok=b.dataset.v===ud.v;b.classList.add(ok?'right':'wrong');setMsg('#udMsg',ok,ok?`¡Sí! ${nlab(ud.a)} → ${nlab(ud.b)} +1 ⭐`:'Escucha otra vez 🔊');if(ok){addStars(1,'musica');ud=null;setTimeout(()=>$('#udPlay').click(),1200)}};
+
+/* ---------- ritmo ---------- */
+const FIG={r:{v:4,n:'Redonda'},b:{v:2,n:'Blanca'},n:{v:1,n:'Negra'},c:{v:1,n:'Dos corcheas'}};
+function figSvg(t){const head=(x,fill)=>`<ellipse cx="${x}" cy="62" rx="10" ry="7.5" transform="rotate(-20 ${x} 62)" fill="${fill?'#2D3748':'#fff'}" stroke="#2D3748" stroke-width="3"/>`;
+ if(t==='r')return `<svg viewBox="0 0 56 80"><ellipse cx="28" cy="62" rx="13" ry="9" fill="#fff" stroke="#2D3748" stroke-width="4"/></svg>`;
+ if(t==='b')return `<svg viewBox="0 0 56 80">${head(26,0)}<line x1="35" y1="60" x2="35" y2="12" stroke="#2D3748" stroke-width="3"/></svg>`;
+ if(t==='n')return `<svg viewBox="0 0 56 80">${head(26,1)}<line x1="35" y1="60" x2="35" y2="12" stroke="#2D3748" stroke-width="3"/></svg>`;
+ return `<svg viewBox="0 0 56 80">${head(14,1)}${head(40,1)}<line x1="23" y1="60" x2="23" y2="14" stroke="#2D3748" stroke-width="3"/><line x1="49" y1="60" x2="49" y2="14" stroke="#2D3748" stroke-width="3"/><rect x="22" y="12" width="28" height="7" fill="#2D3748"/></svg>`}
+$('#figRef').innerHTML=['r','b','n','c'].map(t=>`<div style="text-align:center">${figSvg(t)}<div class="note" style="margin:0">${FIG[t].n}<br><b>${FIG[t].v}</b></div></div>`).join('');
+function playRh(arr){let t=0;arr.forEach(f=>{if(f==='c'){click(t,1);click(t+.3,0)}else click(t,1);t+=FIG[f].v*.6})}
+$('#figPlay').onclick=()=>playRh(['r','b','b','n','n','c','c']);
+let rh=null;
+function newRh(){const mode=Math.random()<.5?'sum':'comp';
+ if(mode==='sum'){const arr=Array.from({length:2+Math.floor(Math.random()*3)},()=>pick(['b','n','c','r','n']));const s=arr.reduce((a,f)=>a+FIG[f].v,0);rh={arr,ans:String(s)};$('#rhQ').textContent='¿Cuántos tiempos suman?';const o=shuf([s,s+1,Math.max(1,s-1),s+2].map(String));$('#rhOpts').innerHTML=[...new Set(o)].map(v=>`<button class="opt" data-v="${v}">${v}</button>`).join('')}
+ else{let arr=[],s=0;while(true){const f=pick(['b','n','c']);if(s+FIG[f].v>=4)break;arr.push(f);s+=FIG[f].v}const miss=4-s;rh={arr,ans:{1:'n',2:'b',3:'b+n'}[miss],comp:1};$('#rhQ').textContent='Completa el compás de 4 tiempos: ¿qué falta?';$('#rhOpts').innerHTML=[['n','Una negra (1)'],['b','Una blanca (2)'],['b+n','Blanca y negra (3)'],['r','Una redonda (4)']].map(([v,t])=>`<button class="opt" data-v="${v}">${t}</button>`).join('')}
+ $('#rhFigs').innerHTML=rh.arr.map(figSvg).join('')+(rh.comp?'<svg viewBox="0 0 56 80"><text x="28" y="66" text-anchor="middle" font-size="44" font-weight="800" fill="#9B5DE5">?</text></svg>':'');setMsg('#rhMsg',null,'')}
+$('#rhOpts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const ok=b.dataset.v===rh.ans;b.classList.add(ok?'right':'wrong');setMsg('#rhMsg',ok,ok?'¡Exacto! +1 ⭐':'Cuenta otra vez: redonda 4, blanca 2, negra 1, dos corcheas 1');if(ok){addStars(1,'musica');setTimeout(newRh,1300)}};
+$('#rhHear').onclick=()=>playRh(rh.arr);
+newRh();
+
+/* ---------- LECTURA ---------- */
+const STORIES=[
+ {e:'⚽',t:'El gol de Julián',lang:'es',p:['El sábado amaneció con sol. Julián se puso su camiseta amarilla, la número diez, y salió con papá hacia la cancha del barrio. Allí lo esperaban sus amigos Samuel y Mateo.','El partido empezó muy parejo. El equipo rojo corría rápido y tenía un portero muy alto. Julián intentó patear dos veces, pero el balón se fue por fuera.','—No te preocupes —le dijo papá desde la orilla—. Respira, mira el arco y patea con el borde del pie.','Faltando un minuto, Mateo le pasó el balón a Julián. Él respiró, miró el arco y pateó con calma. El balón pasó entre las manos del portero y entró hasta el fondo de la red. —¡Gooool! —gritaron todos.','Al final, Julián le dio la mano al portero del equipo rojo. —Jugaste muy bien —le dijo—. Ganar es bonito, pero jugar con amigos es lo mejor.'],
+  g:['parejo: igual de bueno','orilla: el borde de la cancha','red: la malla del arco'],
+  q:[['¿De qué color era la camiseta de Julián?','Amarilla','Roja','Azul','Verde'],['¿Qué consejo le dio papá?','Respirar, mirar el arco y patear con el borde del pie','Correr más rápido','Patear con la punta muy fuerte','Salir de la cancha'],['¿Quién le pasó el balón a Julián?','Mateo','Samuel','Papá','El portero'],['¿Por qué Julián le dio la mano al portero?','Porque hay que respetar al otro equipo','Porque estaba cansado','Porque perdió el partido','Porque se lo pidió el árbitro'],['En el cuento, "parejo" quiere decir…','Que los equipos jugaban igual de bien','Que estaba lloviendo','Que era de noche','Que nadie quería jugar']]},
+ {e:'🎸',t:'La guitarra que no quería sonar',lang:'es',p:['Julián recibió una guitarra de madera. Era brillante y olía a nuevo. Apenas la tuvo en las manos, tocó las seis cuerdas al tiempo: ¡pruuum! El sonido fue raro y feo.','—Esta guitarra no quiere sonar bonito —dijo triste.','Su papá sonrió y le explicó que primero hay que afinarla. Con un afinador, giraron las clavijas una por una, hasta que cada cuerda sonó en su nota.','Después aprendieron el acorde de Do. Julián puso tres dedos en su lugar, pero le dolían las yemas y las cuerdas zumbaban. —Así empiezan todos los guitarristas —le dijo papá—. Cinco minutos cada día y tus dedos se volverán fuertes.','Julián practicó el lunes, el martes y el miércoles. El jueves, el acorde de Do sonó limpio y redondo. —¡No era la guitarra! —dijo riendo—. Era que me faltaba práctica.'],
+  g:['afinar: poner cada cuerda en su nota','clavijas: las piezas que se giran para afinar','yemas: la punta de los dedos'],
+  q:[['¿Cuántas cuerdas tocó Julián al tiempo?','Seis','Tres','Dos','Diez'],['¿Qué hicieron primero para que sonara bien?','Afinarla','Pintarla','Lavarla','Guardarla'],['¿Qué acorde aprendió Julián?','Do','Sol','Fa','La menor'],['¿Qué día sonó limpio el acorde?','El jueves','El lunes','El domingo','El martes'],['¿Cuál es la enseñanza del cuento?','Practicar un poco cada día ayuda a mejorar','Las guitarras nuevas no sirven','Hay que tocar muy fuerte','Es mejor no intentar']]},
+ {e:'🪗',t:'El acordeón del abuelo',lang:'es',p:['En la casa del abuelo Rafael, en un pueblo cerca del río Sinú, había un acordeón guardado en un baúl. Tenía botones brillantes y un fuelle de colores.','Una tarde, el abuelo lo sacó y se sentó en la terraza. Abrió y cerró el fuelle, y el acordeón empezó a respirar música. Los vecinos se asomaron por las ventanas.','—Abuelo, ¿cómo suena tan bonito? —preguntó Julián. —El secreto es el fuelle —explicó el abuelo—. En este acordeón, un mismo botón suena distinto si abres o si cierras. La mano derecha canta la melodía y la izquierda pone los bajos, que son como el corazón de la canción.','El abuelo le puso el acordeón en las piernas. Pesaba mucho. Julián abrió despacio, apretó un botón y salió una nota larga. —¡Ya eres un juglar! —rió el abuelo.','Esa noche tocaron juntos un paseíto sabanero, y Julián sintió que esa música también era suya.'],
+  g:['fuelle: la parte que se abre y se cierra','se asomaron: se acercaron a mirar','juglar: músico que canta y cuenta historias'],
+  q:[['¿Dónde guardaba el abuelo el acordeón?','En un baúl','En la nevera','En el carro','Debajo de la cama'],['¿Qué es el fuelle?','La parte del acordeón que se abre y se cierra','Un botón pequeño','Una cuerda','Una tecla negra'],['Según el abuelo, ¿qué hace la mano izquierda?','Pone los bajos','Canta la melodía','Sostiene el sombrero','Nada'],['¿Qué pasa con un botón si abres o cierras el fuelle?','Suena una nota distinta','Se rompe','No suena','Suena igual'],['¿Cómo se sintió Julián al final?','Orgulloso y feliz','Aburrido','Asustado','Enojado']]},
+ {e:'⭐',t:'Navidad en Montería',lang:'es',p:['El 16 de diciembre empezó la novena en la casa de Julián. Mamá armó el pesebre en la sala: la Virgen María, San José, la mula, el buey, los pastores y una cunita vacía, porque el Niño Dios llega el 24.','Cada noche, la familia se reunía a rezar y a cantar villancicos. Julián tocaba la pandereta y su primo Andrés, las maracas. Después comían buñuelos calientes y natilla.','—¿Por qué son nueve días? —preguntó Julián. —Porque recordamos la espera antes de que naciera Jesús —respondió mamá—. Es como preparar el corazón.','El 24 en la noche, Julián puso con cuidado al Niño Dios en la cunita. Afuera, las luces de colores brillaban en todas las casas del barrio.','Julián abrazó a su familia y pensó que el mejor regalo era estar todos juntos.'],
+  g:['novena: nueve días de oración antes de Navidad','pesebre: el lugar donde nació Jesús','villancicos: canciones de Navidad'],
+  q:[['¿Qué día empezó la novena?','El 16 de diciembre','El 1 de enero','El 31 de octubre','El 24 de diciembre'],['¿Qué tocaba Julián?','La pandereta','El piano','La guitarra','El tambor'],['¿Qué comían después de rezar?','Buñuelos y natilla','Pizza','Helado','Arroz con pollo'],['¿Por qué la cunita estaba vacía al comienzo?','Porque el Niño Dios llega el 24','Porque se perdió','Porque estaba rota','Porque no les gustaba'],['¿Cuál fue para Julián el mejor regalo?','Estar todos juntos','Un balón','Una bicicleta','Muchos dulces']]},
+ {e:'🐢',t:'La hicotea del río Sinú',lang:'es',p:['En las orillas del río Sinú vivía una hicotea llamada Tina. Tenía un caparazón verde oscuro y rayas amarillas en la cabeza.','Una mañana, Tina quiso cruzar el río para buscar hojas tiernas. Pero el río estaba crecido y el agua corría muy rápido.','Un martín pescador la vio desde una rama. —Tina, no cruces por aquí. Camina hasta la playita de arena; allá el agua es mansa.','Tina caminó despacio, paso a paso, aunque se cansó. Cuando llegó a la playita, nadó tranquila hasta el otro lado y encontró un montón de hojas verdes.','Esa tarde, unos niños la vieron tomando el sol sobre un tronco. Uno quiso llevársela a la casa. —No —dijo su hermana—. Las hicoteas viven libres en el río. Si la cuidamos, la veremos siempre aquí. Y Tina, desde su tronco, cerró los ojos feliz.'],
+  g:['hicotea: tortuga de agua dulce de nuestra región','crecido: con mucha agua','mansa: tranquila'],
+  q:[['¿Qué animal es Tina?','Una hicotea','Un pez','Un pájaro','Un manatí'],['¿Por qué no podía cruzar al principio?','Porque el agua corría muy rápido','Porque tenía sueño','Porque no sabía nadar','Porque era de noche'],['¿Quién le dio un consejo?','Un martín pescador','Un niño','Un pez','El abuelo'],['¿Qué significa "agua mansa"?','Agua tranquila','Agua sucia','Agua caliente','Agua salada'],['¿Qué decidió la hermana?','Dejar a Tina libre en el río','Llevarla a la casa','Ponerla en una caja','Darle de comer pan']]},
+ {e:'🎹',t:'El piano de los colores',lang:'es',p:['En la clase de música, la profesora Lucía trajo un piano con teclas de colores. Do era rojo, Re naranja, Mi amarillo, Fa verde, Sol azul claro, La azul y Si morado.','—Cada nota tiene su lugar en el pentagrama, como cada niño tiene su puesto en el salón —explicó.','Julián miró el pentagrama: cinco líneas y cuatro espacios. Mi vivía en la primera línea, Sol en la segunda y Si en la tercera. Fa, La y Do agudo vivían en los espacios.','La profesora tocó tres notas: Do, Re, Mi. —¿Quién las repite? Julián se acercó y tocó rojo, naranja, amarillo. Luego ella tocó otras tres sin dejarlo mirar: Mi, Re, Do.','Julián cerró los ojos, escuchó con atención y dijo: —¡Están al revés! Van bajando. Toda la clase aplaudió. Ese día Julián descubrió que la música también se lee.'],
+  g:['pentagrama: las cinco líneas donde se escriben las notas','agudo: sonido alto, fino'],
+  q:[['¿De qué color era Do?','Rojo','Azul','Verde','Morado'],['¿Cuántas líneas tiene el pentagrama?','Cinco','Cuatro','Siete','Tres'],['¿En qué línea vive Mi?','En la primera','En la tercera','En la quinta','En ninguna'],['Mi, Re, Do… ¿las notas suben o bajan?','Bajan','Suben','Se quedan igual','Desaparecen'],['¿Qué descubrió Julián?','Que la música también se lee','Que el piano es rojo','Que no le gusta la música','Que la profe es alta']]},
+ {e:'⚽',t:'Tom Plays Football',lang:'en',p:['This is Tom. He is seven years old. Tom likes football. He has a big blue ball.','Every Saturday, Tom goes to the park with his dad. There are many children in the park. They are running and playing.','Tom kicks the ball. It goes into the goal! "Goal!" shouts Tom. His dad is happy. Tom is happy too.'],
+  g:['kicks: patea','shouts: grita','park: parque'],
+  q:[['How old is Tom?','Seven','Five','Ten','Two'],['What color is the ball?','Blue','Red','Green','Yellow'],['Where does Tom go on Saturday?','To the park','To the zoo','To school','To the beach'],['Who goes with Tom?','His dad','His mom','His teacher','His dog']]},
+ {e:'🥁',t:'The Little Drum',lang:'en',p:['It is Christmas. There is a big tree in the house. There are red and gold lights on the tree.','Under the tree, there is a little box. Sam opens the box. It is a little drum!','Sam plays the drum: boom, boom, boom. His sister sings a song. Grandma claps her hands. Everybody is singing and dancing. "Merry Christmas!" says Sam.'],
+  g:['under: debajo','claps: aplaude','everybody: todos'],
+  q:[['What is in the box?','A drum','A ball','A guitar','A cat'],['What color are the lights?','Red and gold','Blue and green','Black and white','Pink'],['Who sings a song?','His sister','Grandma','Sam','The dog'],['What does Grandma do?','She claps her hands','She sleeps','She cooks','She runs']]},
+ {e:'🎵',t:'My Music Day',lang:'en',p:['Hello! My name is Julián. I love music. In the morning, I play the piano. In the afternoon, I practice the guitar. My guitar has six strings.','On Sunday, I play the accordion with my dad. I can play Do, Re, Mi, Fa, Sol.','My favorite song is Twinkle, Twinkle, Little Star. What is your favorite song?'],
+  g:['morning: mañana','strings: cuerdas','favorite: favorita'],
+  q:[['What does Julián play in the morning?','The piano','The drum','The violin','Football'],['How many strings does his guitar have?','Six','Four','Two','Ten'],['When does he play the accordion?','On Sunday','On Monday','Every night','Never'],['What is his favorite song?','Twinkle, Twinkle, Little Star','Jingle Bells','ABC','Silent Night']]}
+];
+let story=STORIES[0],stQi=0,tm=null,t0=0;
+$('#storyList').innerHTML=STORIES.map((s,i)=>`<button class="st" data-i="${i}" aria-pressed="${i===0}"><em>${s.e}</em><b>${esc(s.t)}</b><span>${s.lang==='en'?'English':'Español'} · ${s.p.join(' ').split(/\s+/).length} palabras</span></button>`).join('');
+$('#storyList').onclick=e=>{const b=e.target.closest('.st');if(!b)return;$$('.st').forEach(x=>x.setAttribute('aria-pressed',x===b));setStory(STORIES[+b.dataset.i])};
+function setStory(s){story=s;stQi=0;stopTm(true);$('#stTitle').textContent=s.e+' '+s.t;$('#stBody').innerHTML=s.p.map((p,i)=>`<p><button data-i="${i}" aria-label="Escuchar párrafo">🔊</button>${esc(p)}</p>`).join('');$('#stGl').innerHTML=s.g.map(g=>`<span>📌 ${esc(g)}</span>`).join('');renderStQ();renderHist()}
+$('#stBody').onclick=e=>{const b=e.target.closest('button');if(b)say(story.p[+b.dataset.i],story.lang)};
+function renderStQ(){if(stQi>=story.q.length){$('#stQ').innerHTML=`<p class="q">🏅 ¡Terminaste las preguntas de "${esc(story.t)}"!</p><button class="btn p" id="stAgain">Repetir</button>`;$('#stAgain').onclick=()=>{stQi=0;renderStQ()};return}
+ const q=story.q[stQi];const o=shuf(q.slice(1));$('#stQ').innerHTML=`<span class="note">Pregunta ${stQi+1} de ${story.q.length}</span><p class="q">${esc(q[0])}</p><div class="opts">${o.map(x=>`<button class="opt">${esc(x)}</button>`).join('')}</div>`;setMsg('#stMsg',null,'')}
+$('#stQ').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.closest('.opts').dataset.done)return;const q=story.q[stQi];const ok=b.textContent===q[1];b.classList.add(ok?'right':'wrong');beep(ok);
+ if(ok){b.closest('.opts').dataset.done=1;setMsg('#stMsg',true,story.lang==='en'?'Great! +1 ⭐':'¡Muy bien! +1 ⭐');addStars(1,'lectura');stQi++;setTimeout(renderStQ,1100)}else setMsg('#stMsg',false,'Busca la respuesta en el cuento 👀')};
+function stopTm(reset){if(tm){clearInterval(tm);tm=null}$('#tmBtn').textContent='⏱ Empezar a leer';if(reset){$('#tmVal').textContent='0:00';$('#tmRes').textContent=''}}
+$('#tmBtn').onclick=()=>{if(!tm){t0=Date.now();$('#tmRes').textContent='Lee en voz alta todo el cuento…';$('#tmBtn').textContent='⏹ ¡Terminé!';tm=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('#tmVal').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},250)}
+ else{const secs=(Date.now()-t0)/1000;stopTm(false);if(secs<5){$('#tmRes').textContent='Muy rápido… ¿lo leíste todo?';return}const w=story.p.join(' ').split(/\s+/).length;const ppm=Math.round(w/(secs/60));$('#tmRes').textContent=`${ppm} palabras por minuto. +2 ⭐`;addStars(2,'lectura');const h=store.get('zonaLecturaPPM',[]);const d=new Date();h.push({t:story.t,ppm,d:`${d.getDate()}/${d.getMonth()+1}`});store.set('zonaLecturaPPM',h.slice(-30));renderHist()}};
+function renderHist(){const h=store.get('zonaLecturaPPM',[]).filter(x=>x.t===story.t);$('#stHist').innerHTML=h.length?'Tus lecturas de este cuento: '+h.slice(-5).map(x=>`<b>${x.ppm}</b> ppm (${esc(x.d)})`).join(' · '):'Usa el cronómetro para ver cuántas palabras lees por minuto. ¡Cada semana puedes leer un poquito más rápido!'}
+setStory(STORIES[0]);
+
+/* ---------- ESCRITURA: trazo ---------- */
+const TW=[['gol','es'],['balón','es'],['piano','es'],['guitarra','es'],['acordeón','es'],['música','es'],['trompeta','es'],['Julián','es'],['Yo toco el piano.','es'],['Julián mete un gol.','es'],['Mi guitarra suena.','es'],['star','en'],['music','en'],['I play the guitar.','en'],['I can kick the ball.','en']];
+let tw=TW[0],drawing=false,last=null,inkLen=0;
+$('#trChips').innerHTML=TW.map((w,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===0}">${esc(w[0])}<small>${w[1]==='en'?'EN':'ES'}</small></button>`).join('');
+$('#trChips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$$('#trChips .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));tw=TW[+b.dataset.i];sizeBoard()};
+const gC=$('#guide'),kC=$('#ink');
+function sizeBoard(){const r=$('#board').getBoundingClientRect();if(!r.width)return;const d=window.devicePixelRatio||1;[gC,kC].forEach(c=>{c.width=r.width*d;c.height=r.height*d;c.getContext('2d').setTransform(d,0,0,d,0,0)});inkLen=0;
+ const x=gC.getContext('2d'),W=r.width,H=r.height;x.clearRect(0,0,W,H);
+ let base=H*.66,top=H*.24;let fs=(base-top)*1.3;x.font=`700 ${fs}px Nunito, system-ui, sans-serif`;while(x.measureText(tw[0]).width>W-40&&fs>26){fs-=3;x.font=`700 ${fs}px Nunito, system-ui, sans-serif`}
+ const cap=fs*.72;top=base-cap;const mid=base-fs*.5;
+ x.lineWidth=2;[[top,'#BFD9F2',0],[mid,'#F4C2C2',1],[base,'#BFD9F2',0],[base+fs*.22,'#E6E6E6',0]].forEach(([y,c,dash])=>{x.strokeStyle=c;x.setLineDash(dash?[8,8]:[]);x.beginPath();x.moveTo(12,y);x.lineTo(W-12,y);x.stroke()});x.setLineDash([]);
+ x.textAlign='center';x.setLineDash([3,8]);x.lineCap='round';x.lineWidth=Math.max(2.5,fs/40);x.strokeStyle='#9aa5b4';x.strokeText(tw[0],W/2,base);x.setLineDash([]);x.fillStyle='rgba(155,93,229,.07)';x.fillText(tw[0],W/2,base)}
+const pos=e=>{const r=kC.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+kC.onpointerdown=e=>{drawing=true;last=pos(e);try{kC.setPointerCapture(e.pointerId)}catch(er){}};
+kC.onpointermove=e=>{if(!drawing)return;const p=pos(e),x=kC.getContext('2d');x.strokeStyle='#7226C2';x.lineWidth=8;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(...last);x.lineTo(...p);x.stroke();inkLen+=Math.hypot(p[0]-last[0],p[1]-last[1]);last=p};
+kC.onpointerup=kC.onpointercancel=()=>{drawing=false};
+$('#trClear').onclick=sizeBoard;$('#trSay').onclick=()=>say(tw[0],tw[1]);
+$('#trDone').onclick=()=>{if(inkLen<120){say('Sigue los puntos con el dedo','es');return}addStars(1,'escritura');say('¡Muy bien escrito!','es');const i=TW.indexOf(tw);const nb=$$('#trChips .chip')[(i+1)%TW.length];setTimeout(()=>nb.click(),900)};
+new ResizeObserver(()=>{if(!$('#w-trace').hidden&&!$('#escritura').hidden)sizeBoard()}).observe($('#board'));
+
+/* ordena */
+const ORD=[['Julián toca el piano.','es'],['Mi balón es amarillo.','es'],['La guitarra tiene seis cuerdas.','es'],['El abuelo toca el acordeón.','es'],['Me gusta cantar villancicos.','es'],['El portero atajó el balón.','es'],['La hicotea vive en el río.','es'],['Mañana tengo clase de música.','es'],['Mi equipo ganó el partido.','es'],['En Navidad comemos buñuelos.','es'],['I play the guitar.','en'],['The ball is blue.','en'],['I can sing a song.','en'],['There are three stars.','en'],['She is playing the drum.','en'],['My dad likes football.','en']];
+let ord=null,orB=[];
+function newOrd(){ord=pick(ORD);orB=[];const w=ord[0].split(' ');$('#orTiles').innerHTML=shuf(w.map((x,i)=>[x,i])).map(([x,i])=>`<button class="tile" data-i="${i}">${esc(x)}</button>`).join('');$('#orBuilt').textContent='';setMsg('#orMsg',null,'')}
+$('#orTiles').onclick=e=>{const b=e.target.closest('.tile');if(!b||b.disabled)return;b.disabled=true;orB.push(b.textContent);$('#orBuilt').textContent=orB.join(' ');tone(N.E.f,.12);
+ if(orB.length===ord[0].split(' ').length){const ok=orB.join(' ')===ord[0];setMsg('#orMsg',ok,ok?'¡Oración perfecta! +2 ⭐ Ahora cópiala en tu cuaderno.':'Revisa el orden. ¿Dónde va la mayúscula? ¿Y el punto?');beep(ok);if(ok){addStars(2,'escritura');say(ord[0],ord[1])}}};
+$('#orReset').onclick=()=>{orB=[];$$('#orTiles .tile').forEach(t=>t.disabled=false);$('#orBuilt').textContent='';setMsg('#orMsg',null,'')};
+$('#orSay').onclick=()=>say(ord[0],ord[1]);$('#orNext').onclick=newOrd;newOrd();
+
+/* trabadas */
+const TB=[['🎺','trompeta','tr'],['🚂','tren','tr'],['🏆','trofeo','tr'],['🧱','bloque','bl'],['📚','libro','br'],['💪','brazo','br'],['🎼','clave','cl'],['🍦','crema','cr'],['🐉','dragón','dr'],['🍓','fresa','fr'],['🌸','flor','fl'],['🎈','globo','gl'],['🦗','grillo','gr'],['🍽️','plato','pl'],['🏖️','playa','pl'],['🎁','premio','pr'],['🥁','tambor','mb'],['👑','corona','—']].filter(x=>x[2]!=='—'&&x[2]!=='mb');
+let tb=null;
+function newTb(){tb=pick(TB);$('#tbEmoji').textContent=tb[0];$('#tbWord').innerHTML=esc(tb[1]).replace(tb[2],'<u style="text-decoration:none;border-bottom:4px dashed var(--lit);padding:0 10px">__</u>');const opts=shuf([tb[2],...shuf(['tr','bl','br','cl','cr','dr','fr','fl','gl','gr','pl','pr'].filter(x=>x!==tb[2])).slice(0,3)]);$('#tbOpts').innerHTML=opts.map(o=>`<button class="opt" data-v="${o}">${o}</button>`).join('');setMsg('#tbMsg',null,'')}
+$('#tbOpts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const ok=b.dataset.v===tb[2];b.classList.add(ok?'right':'wrong');beep(ok);setMsg('#tbMsg',ok,ok?`¡Sí! ${tb[1].toUpperCase()} +1 ⭐`:'Escucha la palabra 🔊 y prueba otra vez');if(ok){addStars(1,'escritura');say(tb[1],'es');$('#tbWord').textContent=tb[1];setTimeout(newTb,1500)}};
+$('#tbSay').onclick=()=>say(tb[1],'es');newTb();
+
+/* ortografía */
+const OT=[['tambor','tanbor','m antes de b'],['campana','canpana','m antes de p'],['siempre','sienpre','m antes de p'],['trompeta','tronpeta','m antes de p'],['hombro','honbro','m antes de b'],['sombrero','sonbrero','m antes de b'],['guitarra','gitarra','gui: la u no suena pero se escribe'],['juguete','jugete','gue: la u no suena pero se escribe'],['queso','keso','que, qui se escriben con qu'],['balón','valón','balón va con b'],['bicicleta','vicicleta','bicicleta va con b'],['Vivo en Montería.','vivo en montería.','mayúscula al empezar y en nombres de lugares'],['Julián juega fútbol.','julián juega fútbol','mayúscula y punto final'],['¿Dónde está mi balón?','Dónde está mi balón?','las preguntas abren con ¿'],['Mi perro se llama Max.','mi perro se llama max.','mayúscula en nombres'],['acordeón','acordion','acordeón lleva e y tilde en la ó']];
+let ot=null;
+function newOt(){ot=pick(OT);$('#otRule').textContent='Pista: '+ot[2];$('#otOpts').innerHTML=shuf([ot[0],ot[1]]).map(o=>`<button class="opt">${esc(o)}</button>`).join('');setMsg('#otMsg',null,'')}
+$('#otOpts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const ok=b.textContent===ot[0];b.classList.add(ok?'right':'wrong');beep(ok);setMsg('#otMsg',ok,ok?'¡Ojo de águila! +1 ⭐':'Mira la pista otra vez');if(ok){addStars(1,'escritura');setTimeout(newOt,1300)}};
+newOt();
+
+/* diario */
+const DI=['¿Qué canción te gusta tocar y por qué?','Cuenta un gol que hayas hecho o que te gustaría hacer.','¿Qué le pedirías al Niño Dios en esta Navidad?','Describe tu instrumento favorito: ¿de qué color es? ¿cómo suena?','¿Qué hiciste hoy con tu familia?','Si fueras un jugador de la Selección Colombia, ¿en qué posición jugarías?','Inventa un cuento corto sobre una hicotea que sabe cantar.','Escribe tres cosas que te hacen feliz.','Write in English: What is your favorite color? Why?','Write in English: I can… (escribe tres cosas que sabes hacer)','¿Qué aprendiste hoy en el colegio?','Escribe una carta corta a tu abuelo o abuela.'];
+let diP=DI[0];
+const newDi=()=>{diP=pick(DI);$('#diPrompt').textContent=diP};
+function renderDi(){const l=store.get('zonaDiario',[]);$('#diList').innerHTML=l.length?l.slice().reverse().map(x=>`<div><small>${esc(x.d)} · ${esc(x.p)}</small>${esc(x.t)}</div>`).join(''):'<p class="note">Aquí aparecerán tus escritos.</p>'}
+$('#diNew').onclick=newDi;
+$('#diSave').onclick=()=>{const t=$('#diText').value.trim();const words=t.split(/\s+/).filter(Boolean).length;const tips=[];if(words<12)tips.push(`escribe al menos 12 palabras (llevas ${words})`);if(t&&t[0]!==t[0].toUpperCase())tips.push('empieza con mayúscula');if(t&&!/[.!?]$/.test(t))tips.push('termina con punto');
+ if(tips.length){setMsg('#diMsg',false,'Casi: '+tips.join(', ')+'.');return}
+ const l=store.get('zonaDiario',[]);const d=new Date();l.push({d:`${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()}`,p:diP,t});store.set('zonaDiario',l.slice(-60));$('#diText').value='';setMsg('#diMsg',true,`¡Guardado! ${words} palabras. +3 ⭐`);addStars(3,'escritura');renderDi();newDi()};
+newDi();renderDi();
+
+/* dictado */
+const DC={1:[['gol','es'],['nota','es'],['piano','es'],['balón','es'],['canto','es'],['tambor','es'],['música','es'],['campana','es'],['equipo','es'],['portero','es']],2:[['trompeta','es'],['tren','es'],['globo','es'],['flor','es'],['grillo','es'],['plato','es'],['libro','es'],['fresa','es'],['premio','es'],['clave','es']],3:[['Toco el piano.','es'],['El balón es blanco.','es'],['Mi papá canta.','es'],['La guitarra suena bonito.','es'],['Julián mete un gol.','es'],['Hoy es Navidad.','es']],4:[['star','en'],['ball','en'],['red','en'],['sun','en'],['bell','en'],['love','en'],['I like music.','en'],['The ball is blue.','en'],['I can sing.','en']]};
+let dcL=1,dc=DC[1][0];
+const newDC=()=>{dc=pick(DC[dcL]);$('#dcIn').value=''};newDC();
+$('[data-seg=dl]').addEventListener('segchange',e=>{dcL=+e.detail.dataset.v;newDC();setMsg('#dcMsg',null,'')});
+$('#dcPlay').onclick=()=>say(dc[0],dc[1]);
+const chkDC=()=>{const v=$('#dcIn').value.trim();const ok=norm(v)===norm(dc[0]);let extra='';if(ok&&dcL>=3&&dc[0].endsWith('.')){if(v[0]!==v[0].toUpperCase())extra+=' Recuerda la mayúscula.';if(!v.endsWith('.'))extra+=' Falta el punto final.'}
+ setMsg('#dcMsg',ok,ok?`¡Perfecto! "${dc[0]}" +1 ⭐${extra}`:'Escucha otra vez y revisa letra por letra 🔊');beep(ok);if(ok){addStars(1,'escritura');setTimeout(()=>{newDC();if(!extra)setMsg('#dcMsg',null,'')},1800)}};
+$('#dcOk').onclick=chkDC;$('#dcIn').onkeydown=e=>{if(e.key==='Enter')chkDC()};
+
+/* ---------- ENGLISH: MJ ---------- */
+const MJ=[
+ {t:'ABC',who:'The Jackson 5 · 1970',col:'#FF5E7E',yt:'Jackson 5 ABC',note:'Michael la cantó de niño con sus hermanos. Para el abecedario y los números.',v:[['one','1️⃣','uno'],['two','2️⃣','dos'],['three','3️⃣','tres'],['apple','🍎','manzana'],['ball','⚽','balón'],['cat','🐱','gato']],s:[['I can count: one, two, ___.','three','blue','cat'],['A is for ___.','apple','ball','cat'],['B is for ___.','ball','apple','one']]},
+ {t:'Black or White',who:'Michael Jackson · 1991',col:'#2D3748',yt:'Michael Jackson Black or White',note:'Dice que todos somos iguales, sin importar el color. Para aprender los colores.',v:[['black','⚫','negro'],['white','⚪','blanco'],['red','🔴','rojo'],['blue','🔵','azul'],['yellow','🟡','amarillo'],['green','🟢','verde']],s:[['The sky is ___.','blue','red','black'],['Snow is ___.','white','green','red'],['Colombia\'s shirt is ___.','yellow','black','blue']]},
+ {t:'Heal the World',who:'Michael Jackson · 1991',col:'#20BF55',yt:'Michael Jackson Heal the World',note:'Habla de cuidar el planeta y a los niños. Palabras de familia y del mundo.',v:[['world','🌍','mundo'],['children','🧒','niños'],['love','❤️','amor'],['family','👨‍👩‍👦','familia'],['sun','☀️','sol'],['heart','💛','corazón']],s:[['I love my ___.','family','sun','blue'],['The ___ is hot.','sun','heart','children'],['We live in the ___.','world','heart','love']]},
+ {t:"Rockin' Robin",who:'Versión de Michael · 1972',col:'#FFA41B',yt:'Michael Jackson Rockin Robin',note:'Un pajarito que canta y baila en un árbol. Animales y música.',v:[['bird','🐦','pájaro'],['tree','🌳','árbol'],['sing','🎤','cantar'],['dance','💃','bailar'],['music','🎵','música'],['happy','😊','feliz']],s:[['The bird is in the ___.','tree','music','happy'],['I like to ___ and sing.','dance','tree','bird'],['Music makes me ___.','happy','tree','bird']]},
+ {t:'Billie Jean',who:'Michael Jackson · 1983',col:'#7226C2',yt:'Michael Jackson Billie Jean',note:'Con esta canción Michael mostró el famoso moonwalk, con sombrero, un guante blanco y medias blancas. Para la ropa.',v:[['hat','🎩','sombrero'],['glove','🧤','guante'],['jacket','🧥','chaqueta'],['shoes','👞','zapatos'],['socks','🧦','medias'],['dance','🕺','bailar']],s:[['Michael has one white ___.','glove','hat','shoes'],['I wear ___ on my feet.','shoes','hat','glove'],['A ___ goes on your head.','hat','sock','jacket']]},
+ {t:'Man in the Mirror',who:'Michael Jackson · 1988',col:'#1F968B',yt:'Michael Jackson Man in the Mirror',note:'Dice que para cambiar el mundo hay que empezar por uno mismo. La cara y las emociones.',v:[['mirror','🪞','espejo'],['face','🙂','cara'],['smile','😁','sonrisa'],['eyes','👀','ojos'],['hands','👐','manos'],['change','🔄','cambiar']],s:[['I look in the ___.','mirror','hands','smile'],['I see with my ___.','eyes','hands','face'],['I clap my ___.','hands','eyes','mirror']]}
+];
+let mj=MJ[0],lt=null,sp=null,spBuilt='',cs=null;
+$('#mjCards').innerHTML=MJ.map((m,i)=>`<button class="mjc" data-i="${i}" aria-pressed="${i===0}" style="background:${m.col}"><div><h3>${esc(m.t)}</h3><p>${esc(m.who)}</p></div><p>${m.v.slice(0,4).map(x=>x[1]).join(' ')}</p></button>`).join('');
+$('#mjCards').onclick=e=>{const b=e.target.closest('.mjc');if(!b)return;$$('.mjc').forEach(x=>x.setAttribute('aria-pressed',x===b));setMJ(MJ[+b.dataset.i])};
+function setMJ(m){mj=m;$('#mjTitle').textContent=m.t;$('#mjNote').textContent=m.note;$('#mjYT').href='https://www.youtube.com/results?search_query='+encodeURIComponent(m.yt);
+ $('#mjVoc').innerHTML=m.v.map((w,i)=>`<button class="vc" data-i="${i}"><em>${w[1]}</em><b>${esc(w[0])}</b><span>${esc(w[2])}</span></button>`).join('');newLT();newSP();newCS()}
+$('#mjVoc').onclick=e=>{const b=e.target.closest('.vc');if(b)say(mj.v[+b.dataset.i][0],'en')};
+function newLT(){lt=pick(mj.v);const o=shuf([lt,...shuf(mj.v.filter(x=>x!==lt)).slice(0,3)]);$('#ltOpts').innerHTML=o.map(x=>`<button class="opt big" data-w="${esc(x[0])}">${x[1]}</button>`).join('');setMsg('#ltMsg',null,'')}
+$('#ltPlay').onclick=()=>say(lt[0],'en');
+$('#ltOpts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const ok=b.dataset.w===lt[0];b.classList.add(ok?'right':'wrong');beep(ok);setMsg('#ltMsg',ok,ok?`Yes! "${lt[0]}" = ${lt[2]}. +1 ⭐`:'Try again! 🔊');if(ok){addStars(1,'english');setTimeout(()=>{newLT();say(lt[0],'en')},1400)}};
+function newSP(){sp=pick(mj.v);spBuilt='';$('#spEmoji').textContent=sp[1];$('#spTiles').innerHTML=shuf(sp[0].toUpperCase().split('')).map(c=>`<button class="tile">${c}</button>`).join('');drawSlots();setMsg('#spMsg',null,'')}
+function drawSlots(){$('#spSlots').innerHTML=sp[0].split('').map((_,i)=>`<i>${spBuilt[i]||''}</i>`).join('')}
+$('#spTiles').onclick=e=>{const b=e.target.closest('.tile');if(!b||b.disabled)return;spBuilt+=b.textContent;b.disabled=true;drawSlots();tone(N.E.f,.12);
+ if(spBuilt.length===sp[0].length){const ok=spBuilt===sp[0].toUpperCase();setMsg('#spMsg',ok,ok?`Great! ${sp[0].toUpperCase()} = ${sp[2]}. +2 ⭐`:'Casi… toca ↺ y prueba otra vez');beep(ok);if(ok){addStars(2,'english');say(sp[0],'en')}}};
+$('#spReset').onclick=()=>{spBuilt='';$$('#spTiles .tile').forEach(t=>t.disabled=false);drawSlots();setMsg('#spMsg',null,'')};
+$('#spSay').onclick=()=>say(sp[0],'en');$('#spNext').onclick=newSP;
+function newCS(){cs=pick(mj.s);$('#csQ').textContent=cs[0];$('#csOpts').innerHTML=shuf(cs.slice(1)).map(o=>`<button class="opt">${esc(o)}</button>`).join('');setMsg('#csMsg',null,'')}
+$('#csOpts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const ok=b.textContent===cs[1];b.classList.add(ok?'right':'wrong');beep(ok);setMsg('#csMsg',ok,ok?'Well done! +1 ⭐':'Try again!');if(ok){addStars(1,'english');say(cs[0].replace('___',cs[1]),'en');setTimeout(newCS,1800)}};
+setMJ(MJ[0]);
+
+/* villancicos */
+const XS=[
+ {t:'Jingle Bells',note:'1857 · tradicional',l:['Dashing through the snow','In a one-horse open sleigh,','O\'er the fields we go,','Laughing all the way.','Bells on bobtail ring,','Making spirits bright,','What fun it is to ride and sing','A sleighing song tonight!','Jingle bells, jingle bells,','Jingle all the way!','Oh, what fun it is to ride','In a one-horse open sleigh!'],f:[['snow','❄️'],['sleigh','🛷'],['bells','🔔'],['fields','🌾'],['song','🎵'],['ride','🐴']]},
+ {t:'We Wish You a Merry Christmas',note:'Tradicional inglés',l:['We wish you a merry Christmas,','We wish you a merry Christmas,','We wish you a merry Christmas','And a happy New Year!','Good tidings we bring','To you and your kin;','We wish you a merry Christmas','And a happy New Year!'],f:[['Christmas','🎄'],['happy','😊'],['Year','📅'],['bring','🎁'],['wish','🌠']]},
+ {t:'Silent Night',note:'1818 · traducción inglesa de 1859',l:['Silent night, holy night,','All is calm, all is bright','Round yon Virgin, Mother and Child.','Holy Infant so tender and mild,','Sleep in heavenly peace,','Sleep in heavenly peace.'],f:[['night','🌙'],['bright','✨'],['Mother','👩'],['Child','👶'],['Sleep','😴'],['peace','🕊️']]}
+];
+const XV=[['bell','🔔','campana'],['snow','❄️','nieve'],['tree','🎄','árbol'],['star','⭐','estrella'],['gift','🎁','regalo'],['candle','🕯️','vela'],['angel','👼','ángel'],['sleigh','🛷','trineo']];
+let xs=XS[0],xf=null,xFound=0;
+$('#xChips').innerHTML=XS.map((s,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===0}">🎄 ${esc(s.t)}</button>`).join('');
+$('#xChips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$$('#xChips .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));setXs(XS[+b.dataset.i])};
+function setXs(s){xs=s;xFound=0;$('#xTitle').textContent=s.t;$('#xLyr').innerHTML=s.l.map(line=>`<p>${line.split(' ').map(w=>`<span data-w="${esc(norm(w))}">${esc(w)}</span>`).join(' ')}</p>`).join('')+`<p class="note">${esc(s.note)} · dominio público</p>`;newXf()}
+function newXf(){const left=xs.f.filter(f=>!$$('#xLyr span.found').some(s=>s.dataset.w===norm(f[0])));if(!left.length){$('#xFind').textContent='🏅 You found all the words!';return}xf=pick(left);$('#xFind').textContent=`Find: ${xf[1]} "${xf[0]}"`;setMsg('#xMsg',null,'')}
+$('#xLyr').onclick=e=>{const s=e.target.closest('span[data-w]');if(!s||!xf)return;say(s.textContent.replace(/[^A-Za-z']/g,''),'en');if(s.dataset.w===norm(xf[0])){$$('#xLyr span').filter(x=>x.dataset.w===s.dataset.w).forEach(x=>x.classList.add('found'));setMsg('#xMsg',true,'Yes! +1 ⭐');addStars(1,'english');setTimeout(newXf,900)}else setMsg('#xMsg',false,'Not that one. Look again!')};
+$('#xRead').onclick=()=>say(xs.l.join(' '),'en');
+$('#xVoc').innerHTML=XV.map((w,i)=>`<button class="vc" data-i="${i}"><em>${w[1]}</em><b>${w[0]}</b><span>${w[2]}</span></button>`).join('');
+$('#xVoc').onclick=e=>{const b=e.target.closest('.vc');if(b)say(XV[+b.dataset.i][0],'en')};
+setXs(XS[0]);
+
+/* gramática */
+const GR=[['There ___ a ball. ⚽','is','are','am','Una cosa → is'],['There ___ two guitars. 🎸🎸','are','is','am','Varias cosas → are'],['There ___ three stars. ⭐⭐⭐','are','is','can','Varias cosas → are'],['There ___ a piano. 🎹','is','are','am','Una cosa → is'],['I ___ play the piano.','can','is','are','can = poder'],['She ___ swim. 🏊','can','are','am','can = poder'],['Tom ___ kicking the ball.','is','are','am','He/She → is'],['They ___ singing. 🎤','are','is','am','They → are'],['I ___ dancing. 🕺','am','is','are','I → am'],['He is ___ the guitar.','playing','play','plays','is + -ing'],['We are ___ a song.','singing','sing','sings','are + -ing'],['The bells ___ ringing. 🔔','are','is','am','Varias → are'],['My favorite color ___ blue.','is','are','am','Una cosa → is'],['How many balls? ⚽⚽⚽ There are ___ balls.','three','two','five','Cuenta'],['The cat is ___ the box. 🐱📦','in','on','under','in = dentro'],['The ball is ___ the table. ⚽⬆️','on','in','under','on = encima'],['I ___ like snakes. 🐍👎','don\'t','doesn\'t','am not','I → don\'t'],['___ you play football?','Can','Is','Are','Pregunta con can']];
+let gr=null;
+function newGr(){gr=pick(GR);$('#grQ').textContent=gr[0];$('#grHint').textContent='Tip: '+gr[4];$('#grOpts').innerHTML=shuf(gr.slice(1,4)).map(o=>`<button class="opt">${esc(o)}</button>`).join('');setMsg('#grMsg',null,'')}
+$('#grOpts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const ok=b.textContent===gr[1];b.classList.add(ok?'right':'wrong');beep(ok);setMsg('#grMsg',ok,ok?'Excellent! +1 ⭐':'Look at the tip 👀');if(ok){addStars(1,'english');say(gr[0].replace('___',gr[1]).replace(/[^\w\s'?.]/g,''),'en');setTimeout(newGr,1800)}};
+$('#grSay').onclick=()=>say(gr[0].replace('___','blank').replace(/[^\w\s'?.]/g,''),'en');
+newGr();
+
+/* ---------- FÚTBOL ---------- */
+const STAFF={C:115,D:107.5,E:100,F:92.5,G:85,A:77.5,B:70,C5:62.5};
+const staffSvg=n=>`<svg class="staff" viewBox="0 0 260 130" aria-label="Nota en el pentagrama">${[40,55,70,85,100].map(y=>`<line x1="10" x2="250" y1="${y}" y2="${y}" stroke="#2D3748" stroke-width="2"/>`).join('')}<text x="16" y="96" font-size="74" font-family="serif" fill="#2D3748">𝄞</text>${n==='C'?'<line x1="132" x2="172" y1="115" y2="115" stroke="#2D3748" stroke-width="2"/>':''}<ellipse cx="152" cy="${STAFF[n]}" rx="11" ry="8" transform="rotate(-20 152 ${STAFF[n]})" fill="#7226C2"/><line x1="${STAFF[n]<=70?142:162}" x2="${STAFF[n]<=70?142:162}" y1="${STAFF[n]}" y2="${STAFF[n]<=70?STAFF[n]+46:STAFF[n]-46}" stroke="#7226C2" stroke-width="3"/></svg>`;
+const Q=(lv,k,q,o,x={})=>({lv,k,q,o,...x});
+const QB=[
+ Q(1,'🎵','¿Qué nota es esta?',['Mi','Do','Sol','La'],{staff:'E'}),Q(1,'🎵','¿Qué nota es esta?',['Sol','Fa','Re','Si'],{staff:'G'}),Q(1,'🎵','¿Qué nota es esta?',['Do','Mi','La','Re'],{staff:'C'}),
+ Q(2,'🎵','¿Qué nota es esta?',['La','Sol','Do','Fa'],{staff:'A'}),Q(2,'🎵','¿Qué nota es esta?',['Fa','Mi','Si','Do'],{staff:'F'}),Q(2,'🎵','¿Qué nota es esta?',['Re','Do','Mi','Fa'],{staff:'D'}),
+ Q(3,'🎵','¿Qué nota es esta?',['Si','La','Do','Sol'],{staff:'B'}),Q(3,'🎵','¿Qué nota es esta?',['Do agudo','La','Si','Re'],{staff:'C5'}),
+ Q(1,'🎵','Do, Re, Mi, … ¿qué nota sigue?',['Fa','Sol','Do','La']),Q(1,'🎵','¿Cuántas líneas tiene el pentagrama?',['5','4','7','3']),
+ Q(2,'🎵','En inglés, la nota Do se llama…',['C','D','G','A']),Q(2,'🎵','La nota Sol en inglés es…',['G','S','E','B']),Q(2,'🎵','Sol, Fa, Mi, … ¿qué nota sigue?',['Re','La','Do','Si']),
+ Q(2,'🥁','¿Cuántos tiempos dura una blanca?',['2','1','4','3']),Q(2,'🥁','¿Cuántos tiempos dura una redonda?',['4','2','1','3']),
+ Q(3,'🥁','¿Cuántas corcheas caben en una negra?',['2','1','4','3']),Q(3,'🥁','Blanca + negra + negra = ¿cuántos tiempos?',['4','3','5','2']),
+ Q(3,'🎸','El acorde de Do mayor tiene las notas…',['Do, Mi, Sol','Do, Re, Mi','Sol, Si, Re','Fa, La, Do']),Q(3,'🎸','El acorde de Sol mayor tiene las notas…',['Sol, Si, Re','Do, Mi, Sol','La, Do, Mi','Fa, La, Do']),
+ Q(1,'🎸','¿Cuántas cuerdas tiene una guitarra?',['6','4','10','2']),Q(2,'🎸','En la guitarra, ¿cuál es la cuerda más gruesa?',['La sexta','La primera','La tercera','Todas iguales']),Q(3,'🎸','En la guitarra, la 4ª cuerda al aire suena…',['Re','Mi','La','Si']),Q(3,'🎸','¿Para qué sirven las clavijas de la guitarra?',['Para afinar','Para colgarla','Para pintar','Para rasgar']),
+ Q(1,'🪗','¿Qué instrumento tiene fuelle?',['Acordeón','Guitarra','Tambor','Flauta']),Q(2,'🪗','En el acordeón de botones, un mismo botón…',['Suena distinto al abrir y al cerrar','Nunca suena','Suena igual siempre','Es de adorno']),Q(2,'🪗','En el acordeón, ¿qué mano toca los bajos?',['La izquierda','La derecha','Ninguna','Las dos a la vez']),
+ Q(1,'🎹','¿Qué instrumento tiene teclas blancas y negras?',['Piano','Guitarra','Tambor','Violín']),Q(3,'🎵','Un sonido "agudo" es…',['Alto y fino','Bajo y grueso','Muy largo','Sin sonido']),
+ Q(1,'🇺🇸','Listen: ¿qué escuchaste?',['⭐','⚽','🔔','🎸'],{say:'star',big:1}),Q(1,'🇺🇸','Listen: ¿qué escuchaste?',['⚽','⭐','🌳','🎹'],{say:'ball',big:1}),Q(1,'🇺🇸','Listen: ¿qué escuchaste?',['🔔','🥁','🐑','❄️'],{say:'bells',big:1}),
+ Q(2,'🇺🇸','Listen: ¿qué escuchaste?',['🧤','🎩','👞','🧦'],{say:'glove',big:1}),Q(2,'🇺🇸','Listen: ¿qué escuchaste?',['🪞','👀','👐','😁'],{say:'mirror',big:1}),Q(2,'🇺🇸','Listen: ¿qué escuchaste?',['🛷','🎄','🕯️','👼'],{say:'sleigh',big:1}),
+ Q(1,'🇺🇸','What color is it? 🔴',['red','blue','black','white']),Q(1,'🇺🇸','What color is it? ⚫',['black','white','green','yellow']),Q(1,'🇺🇸','"Goal" en español es…',['Gol','Balón','Arco','Equipo']),
+ Q(2,'🇺🇸','"Drum" en español es…',['Tambor','Trompeta','Guitarra','Campana']),Q(2,'🇺🇸','¿Cómo se dice "guitarra" en inglés?',['guitar','gitar','guitarra','gutar']),Q(2,'🇺🇸','There ___ three balls.',['are','is','am','can']),
+ Q(3,'🇺🇸','She ___ playing the piano.',['is','are','am','be']),Q(3,'🇺🇸','I ___ swim. (sé nadar)',['can','is','are','do']),Q(3,'🇺🇸','¿Cuál es el plural de "child"?',['children','childs','childes','child']),Q(3,'🇺🇸','"Heal the World" habla de…',['Cuidar el planeta','Fútbol','Comida','Carros']),
+ Q(1,'📖','¿Cuál palabra dice BALÓN?',['balón','ballena','bastón','camión']),Q(1,'📖','¿Qué rima con BALÓN?',['camión','mesa','gato','luna']),Q(1,'📖','¿Con qué sílaba empieza PIANO?',['pia','pa','po','pe']),
+ Q(2,'📖','¿Cuántas sílabas tiene GUI-TA-RRA?',['3','2','4','5']),Q(2,'📖','¿Cuál está bien escrita?',['acordeón','acordion','akordeón','acordeom']),Q(2,'📖','¿Cuál palabra tiene la trabada "tr"?',['trompeta','tambor','piano','gol']),Q(2,'📖','¿Cuál está bien escrita?',['campana','canpana','kampana','canpanna']),
+ Q(3,'📖','¿Cuál es el plural de "canción"?',['canciones','cancions','canciónes','cancioness']),Q(3,'📖','Lo contrario de "rápido" es…',['lento','veloz','alto','feliz']),Q(3,'📖','Una palabra que significa lo mismo que "contento"…',['feliz','triste','enojado','cansado']),Q(3,'📖','¿Qué oración está bien escrita?',['Julián vive en Montería.','julián vive en montería.','Julián vive en montería','julián Vive en Montería.']),Q(3,'📖','En "El gato duerme", ¿cuál es la acción?',['duerme','gato','el','ninguna']),
+ Q(1,'⚽','¿Cuántos jugadores tiene un equipo en la cancha?',['11','5','9','20']),Q(1,'⚽','¿Quién puede tocar el balón con las manos?',['El portero','El delantero','El árbitro','El defensa']),Q(1,'⚽','¿De qué color es la camiseta principal de la Selección Colombia?',['Amarilla','Verde','Morada','Negra']),
+ Q(2,'⚽','¿Qué tarjeta expulsa a un jugador del partido?',['Roja','Amarilla','Verde','Azul']),Q(2,'⚽','Un partido profesional dura…',['90 minutos','10 minutos','3 horas','1 minuto']),Q(2,'⚽','La tarjeta amarilla es…',['Una advertencia','Un premio','Un gol','Un cambio']),
+ Q(3,'⚽','Cada tiempo de un partido profesional dura…',['45 minutos','30 minutos','60 minutos','20 minutos']),Q(3,'⚽','Si un jugador mete 3 goles en un partido, hace un…',['Triplete','Doblete','Córner','Penalti']),Q(3,'⚽','¿Cada cuántos años se juega el Mundial?',['Cada 4 años','Cada año','Cada 10 años','Cada 2 meses']),Q(3,'⚽','¿Dónde se jugó el Mundial de 2026?',['Estados Unidos, México y Canadá','Brasil','Colombia','España'])
+];
+const RIVALS=[['🇪🇨','Ecuador','#FFD100',1],['🇦🇷','Argentina','#75AADB',2],['🇧🇷','Brasil','#009C3B',3]];
+let fMode='copa',cupI=0,cupRes=[],deck=[],shot=0,gJ=0,gP=0,res=[],cur=null,locked=false;
+function curLv(){return fMode==='copa'?RIVALS[cupI][3]:+fMode}
+function renderBracket(){if(fMode!=='copa'){$('#bracket').innerHTML=`<span class="cur">Amistoso · nivel ${['','fácil','medio','difícil'][+fMode]}</span>`;$('#rivalF').textContent='🧤';$('#kShirt').setAttribute('fill','#FFA41B');return}
+ $('#bracket').innerHTML=RIVALS.map((r,i)=>`<span class="${i===cupI&&cupRes[i]==null?'cur':cupRes[i]===1?'won':cupRes[i]===0?'lost':''}">${['Cuartos','Semifinal','Final'][i]}: 🇨🇴 vs ${r[0]} ${r[1]}</span>`).join('');$('#rivalF').textContent=RIVALS[cupI][0];$('#kShirt').setAttribute('fill',RIVALS[cupI][2])}
+function newMatch(){const lv=curLv();const pool=QB.filter(q=>q.lv===lv||(lv>1&&q.lv===lv-1&&Math.random()<.3));deck=shuf(pool).slice(0,5);shot=0;gJ=0;gP=0;res=[];renderBracket();renderQ()}
+function resetPitch(){$('#ball').style.transform='translate(0,0)';$('#keeper').style.transform='translate(0,0)';$('#golTxt').classList.remove('show')}
+function renderScore(){$('#scJ').textContent=gJ;$('#scP').textContent=gP;$('#dots').innerHTML=Array.from({length:5},(_,i)=>`<i class="${res[i]===1?'g':res[i]===0?'x':''}"></i>`).join('')}
+function renderQ(){renderScore();resetPitch();locked=false;$('#qNext').hidden=true;setMsg('#qMsg',null,'');
+ if(shot>=5){const w=gJ>=3;
+  if(fMode==='copa'){cupRes[cupI]=w?1:0;renderBracket();
+   if(w&&cupI===2){$('#qBox').innerHTML=`<p class="q" style="font-size:30px">🏆 ¡COLOMBIA CAMPEONA!</p><p>Julián ganó la Copa ${gJ}–${gP} en la final contra Brasil. +10 ⭐</p><button class="btn g" id="again">Jugar otra Copa</button>`;addStars(10,'futbol');say('¡Colombia campeón! ¡Julián campeón!','es');$('#again').onclick=()=>{cupI=0;cupRes=[];newMatch()};return}
+   if(w){$('#qBox').innerHTML=`<p class="q">✅ ¡Ganaste ${gJ}–${gP} contra ${RIVALS[cupI][1]}!</p><p>Pasas a la ${['Semifinal','Final'][cupI]}. +3 ⭐</p><button class="btn g" id="again">Siguiente partido →</button>`;addStars(3,'futbol');$('#again').onclick=()=>{cupI++;newMatch()};return}
+   $('#qBox').innerHTML=`<p class="q">💪 Perdiste ${gJ}–${gP} contra ${RIVALS[cupI][1]}.</p><p>¡Los campeones siempre lo vuelven a intentar!</p><button class="btn g" id="again">Repetir el partido</button>`;$('#again').onclick=()=>{cupRes[cupI]=null;newMatch()};return}
+  $('#qBox').innerHTML=`<p class="q">${w?'🏆 ¡Ganaste!':'💪 ¡Buen partido!'} Julián ${gJ} – ${gP} Portero</p><button class="btn g" id="again">Jugar otra tanda</button>`;$('#again').onclick=newMatch;if(w)addStars(2,'futbol');return}
+ cur=deck[shot];const ans=cur.o[0];cur.opts=shuf(cur.o);cur.ans=ans;
+ $('#qBox').innerHTML=`<span class="note">Tiro ${shot+1} de 5 · ${cur.k} · nivel ${cur.lv}</span><p class="q">${esc(cur.q)}</p>${cur.staff?staffSvg(cur.staff):''}${cur.say?'<button class="btn" id="qSay" style="margin-bottom:10px">🔊 Listen</button>':''}<div class="opts">${cur.opts.map((o,i)=>`<button class="opt ${cur.big?'big':''}" data-i="${i}">${esc(o)}</button>`).join('')}</div>`;
+ if(cur.say){$('#qSay').onclick=()=>say(cur.say,'en');setTimeout(()=>say(cur.say,'en'),300)}
+ if(cur.staff)setTimeout(()=>tone(N[cur.staff].f,.6),200)}
+$('#qBox').onclick=e=>{const b=e.target.closest('.opt');if(!b||locked)return;locked=true;const ok=cur.opts[+b.dataset.i]===cur.ans;b.classList.add(ok?'right':'wrong');if(!ok)$$('#qBox .opt').find(x=>x.textContent===cur.ans)?.classList.add('right');
+ const side=Math.random()<.5?-1:1;
+ if(ok){$('#ball').style.transform=`translate(${side*130}px,-200px) scale(.7)`;$('#keeper').style.transform=`translate(${-side*90}px,10px)`;gJ++;res[shot]=1;setTimeout(()=>{$('#golTxt').classList.add('show');say('¡Gol!','es')},600);setMsg('#qMsg',true,'¡Golazo! +1 ⭐');addStars(1,'futbol')}
+ else{$('#ball').style.transform=`translate(${side*70}px,-130px) scale(.8)`;$('#keeper').style.transform=`translate(${side*70}px,0)`;gP++;res[shot]=0;setMsg('#qMsg',false,'¡Atajada! La respuesta era: '+cur.ans)}
+ beep(ok);shot++;renderScore();$('#qNext').hidden=false;$('#qNext').textContent=shot>=5?'Ver resultado →':'Siguiente tiro →'};
+$('#qNext').onclick=renderQ;
+$('[data-seg=f]').addEventListener('segchange',e=>{fMode=e.detail.dataset.v;cupI=0;cupRes=[];newMatch()});
+newMatch();
+
+/* ---------- confeti ---------- */
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=$('#conf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#FFD124','#FF5E7E','#2EC4B6','#9B5DE5','#20BF55'];const P=Array.from({length:50},()=>({x:Math.random()*c.width,y:-20-Math.random()*100,v:2+Math.random()*4,r:4+Math.random()*5,c:pick(cols),a:Math.random()*6}));let t=0;(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y+=p.v;p.a+=.1;x.fillStyle=p.c;x.fillRect(p.x+Math.sin(p.a)*8,p.y,p.r,p.r*1.6)});if(++t<100)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()}
+try{speechSynthesis.getVoices()}catch(e){}
+const h=location.hash.slice(1);if(PAGES.includes(h))openPage(h);
+}
+</script>
