@@ -15,8 +15,10 @@ src/                      ← carpeta raíz que publica Vercel (Root Directory =
 ├── math/  social_studies/  english/  literature/   ← materias del Periodo III (pendiente de subir)
 └── zona_aventuras/       ← módulo nuevo
     ├── index.html        ← Música (piano, guitarra, acordeón, acordes, oído, ritmo),
-    │                       Lectura (9 cuentos + cronómetro), Escritura, English, Copa de penaltis
-    └── cuadernillo_escritura.pdf   ← 25 hojas para imprimir
+    │                       Lectura (9 cuentos + cronómetro), Escritura, English,
+    │                       Sistema Solar (explorar, tamaños, Ordena, ¿Quién soy?, Misión cohete),
+    │                       Copa de penaltis
+    └── cuadernillo_escritura.pdf   ← 27 hojas para imprimir
 ```
 
 ## Pendiente
@@ -26,5 +28,7 @@ src/                      ← carpeta raíz que publica Vercel (Root Directory =
 
 ## Datos que guarda el navegador
 
-Estrellas, diario, historial de lectura y configuración del acordeón se guardan en el navegador del dispositivo
-(`zonaAventurasStars2`, `zonaDiario`, `zonaLecturaPPM`, `zonaAcordeon`).
+Estrellas, diario, historial de lectura, planetas visitados y configuración del acordeón se guardan en el navegador del dispositivo
+(`zonaAventurasStars2`, `zonaDiario`, `zonaLecturaPPM`, `zonaPlanetas`, `zonaAcordeon`).
+
+Datos del Sistema Solar: NASA Science, https://science.nasa.gov/solar-system/

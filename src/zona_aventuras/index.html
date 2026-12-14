@@ -1,5 +1,5 @@
 <title>Zona de Aventuras de Julián</title>
-<meta name="claude:search" content="Módulo de estudio infantil de segundo nivel que une música, fútbol, lectura y escritura en español e inglés. Tiene canciones con sílabas y notas de colores para piano, guitarra y acordeón, acordes, juegos de oído y ritmo, cuentos con preguntas y cronómetro de lectura, juegos de ortografía y diario, inglés con canciones de Michael Jackson y villancicos, y una copa de penaltis de preguntas. Parece un cuaderno de juegos colorido con estrellas de premio.">
+<meta name="claude:search" content="Módulo de estudio infantil de segundo nivel que une música, fútbol, sistema solar, lectura y escritura en español e inglés. Tiene canciones con sílabas y notas de colores para piano, guitarra y acordeón, acordes, juegos de oído y ritmo, cuentos con preguntas y cronómetro de lectura, juegos de ortografía y diario, inglés con canciones de Michael Jackson y villancicos, y una copa de penaltis de preguntas. Parece un cuaderno de juegos colorido con estrellas de premio.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -178,7 +178,31 @@ summary{cursor:pointer;font:600 17px Fredoka;padding:6px 0}
 .pdf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:#F3EBFF;border-radius:24px;padding:18px;margin-top:18px}
 .pdf .ico{width:84px;height:104px;background:#fff;border-radius:10px;box-shadow:var(--sh);display:grid;place-items:center;font:700 32px Fredoka;color:var(--lit)}
 .conf{position:fixed;inset:0;pointer-events:none;z-index:9}
-@media(max-width:600px){#songChips,#storyList{flex-wrap:nowrap;overflow-x:auto;display:flex;padding-bottom:4px}#storyList .st{flex:0 0 150px}#songChips .chip{flex:0 0 auto}.song{max-height:48vh;overflow-y:auto;padding:4px}.key{height:112px;font-size:12px}.key span{font-size:10px}.nt{width:38px;height:34px;font-size:11px}.sy{min-width:40px}.opts{grid-template-columns:minmax(0,1fr)}.pdf,.acc{grid-template-columns:minmax(0,1fr)}.pdf .ico{display:none}.story p{font-size:18px}.cfg{grid-template-columns:auto repeat(3,minmax(0,1fr));font-size:13px}}
+/* space */
+.space{background:radial-gradient(ellipse at 50% 50%,#1B2350 0%,#0B1026 70%);border-radius:24px;box-shadow:var(--sh);position:relative;overflow:hidden;aspect-ratio:16/10;width:100%}
+.space svg{position:absolute;inset:0;width:100%;height:100%}
+.space .pl{cursor:pointer}
+.space .pl.sel circle.body{stroke:#FFD124;stroke-width:4}
+.space .pl.target circle.body{stroke:#fff;stroke-width:3;stroke-dasharray:4 4}
+.space .lbl{font:700 13px Fredoka,system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:#0B1026;stroke-width:4px;pointer-events:none}
+.sp-info{display:grid;gap:8px}
+.sp-info .ball{width:84px;height:84px;border-radius:50%;box-shadow:inset -14px -10px 0 rgba(0,0,0,.25)}
+.sp-head{display:flex;gap:14px;align-items:center}
+.sp-head h3{font-size:30px;margin:0}
+.sp-head span{font:600 18px Fredoka;color:var(--mut)}
+.facts{margin:0;padding-left:20px}
+.facts li{margin:4px 0}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.nums div{background:#F3EEE1;border-radius:14px;padding:8px 10px;font-size:14px}
+.nums b{display:block;font:700 18px Fredoka}
+.sizes{display:flex;align-items:flex-end;gap:10px;overflow-x:auto;padding:12px 4px;background:#0B1026;border-radius:20px}
+.sizes div{flex:0 0 auto;text-align:center;color:#fff;font:600 13px Fredoka}
+.sizes i{display:block;border-radius:50%;margin:0 auto 6px;box-shadow:inset -6px -4px 0 rgba(0,0,0,.25)}
+.porder{display:flex;flex-wrap:wrap;gap:8px;min-height:62px;align-items:center;border-bottom:5px solid var(--lit);padding:8px 0}
+.pchip{display:inline-flex;align-items:center;gap:8px;border:3px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px 6px 6px;font:600 17px Fredoka;cursor:pointer;color:var(--ink);min-height:48px}
+.pchip i{width:30px;height:30px;border-radius:50%;display:block}
+.pchip:disabled{opacity:.25}
+@media(max-width:600px){#songChips,#storyList{flex-wrap:nowrap;overflow-x:auto;display:flex;padding-bottom:4px}#storyList .st{flex:0 0 150px}#songChips .chip{flex:0 0 auto}.song{max-height:48vh;overflow-y:auto;padding:4px}.key{height:112px;font-size:12px}.key span{font-size:10px}.nt{width:38px;height:34px;font-size:11px}.sy{min-width:40px}.opts{grid-template-columns:minmax(0,1fr)}.pdf,.acc{grid-template-columns:minmax(0,1fr)}.pdf .ico{display:none}.story p{font-size:18px}.space{aspect-ratio:4/3}.cfg{grid-template-columns:auto repeat(3,minmax(0,1fr));font-size:13px}}
 </style>
 
 <header>
@@ -186,7 +210,7 @@ summary{cursor:pointer;font:600 17px Fredoka;padding:6px 0}
     <div class="top">
       <div>
         <h1>Zona de Aventuras de Julián</h1>
-        <p class="sub">Música, lectura, escritura, inglés y fútbol · nivel 7 años</p>
+        <p class="sub">Música, lectura, escritura, inglés, espacio y fútbol · nivel 7 años</p>
       </div>
       <div class="hud">
         <a class="pill" href="/" style="text-decoration:none">🏠 Inicio</a>
@@ -199,6 +223,7 @@ summary{cursor:pointer;font:600 17px Fredoka;padding:6px 0}
       <button class="tab" role="tab" data-t="lectura" aria-selected="false">📖 Lectura</button>
       <button class="tab" role="tab" data-t="escritura" aria-selected="false">✏️ Escritura</button>
       <button class="tab" role="tab" data-t="english" aria-selected="false">🇺🇸 English</button>
+      <button class="tab" role="tab" data-t="espacio" aria-selected="false">🪐 Sistema Solar</button>
       <button class="tab" role="tab" data-t="futbol" aria-selected="false">⚽ Copa de penaltis</button>
     </nav>
   </div>
@@ -405,7 +430,7 @@ summary{cursor:pointer;font:600 17px Fredoka;padding:6px 0}
     <div class="ico">PDF</div>
     <div>
       <h3 style="margin:0">Cuadernillo para imprimir</h3>
-      <p style="margin:4px 0 0">25 hojas para escribir a lápiz: palabras y oraciones, trabadas, ortografía, canciones para copiar, cuentos con preguntas, notas, figuras, acordes, carta al Niño Dios, diario y dictado.</p>
+      <p style="margin:4px 0 0">27 hojas para escribir a lápiz: palabras y oraciones, trabadas, ortografía, canciones para copiar, cuentos con preguntas, notas, figuras, acordes, sistema solar, carta al Niño Dios, diario y dictado.</p>
       <a class="btn p" style="margin-top:8px" href="cuadernillo_escritura.pdf" target="_blank" rel="noopener">📄 Abrir cuadernillo</a>
     </div>
   </div>
@@ -475,6 +500,65 @@ summary{cursor:pointer;font:600 17px Fredoka;padding:6px 0}
   </div>
 </section>
 
+<!-- ======================= SISTEMA SOLAR ======================= -->
+<section id="espacio" class="page" hidden>
+  <h2>Sistema Solar</h2>
+  <p class="intro">Ocho planetas giran alrededor del Sol. Toca un planeta para conocerlo y escuchar su nombre en español y en inglés. Truco para recordar el orden: <b>Mi Vieja Tía María Jamás Supo Usar Netflix</b>.</p>
+  <div class="seg" data-seg="s"><button aria-pressed="true" data-p="s-map">🔭 Explorar</button><button aria-pressed="false" data-p="s-sizes">📏 Tamaños</button><button aria-pressed="false" data-p="s-order">🧩 Ordena</button><button aria-pressed="false" data-p="s-who">❓ ¿Quién soy?</button><button aria-pressed="false" data-p="s-rocket">🚀 Misión cohete</button></div>
+
+  <div id="s-map" class="sp">
+    <div class="grid2">
+      <div class="space" id="spaceA"></div>
+      <div class="card sp-info" id="plInfo"></div>
+    </div>
+    <p class="note">El dibujo no está a escala: de verdad los planetas están muchísimo más lejos y el Sol es mucho más grande. Datos: NASA, science.nasa.gov/solar-system.</p>
+  </div>
+
+  <div id="s-sizes" class="sp" hidden>
+    <div class="card">
+      <h3>¿Qué tan grandes son?</h3>
+      <p class="note" style="margin-top:0">Si la Tierra fuera una canica, Júpiter sería como un balón de fútbol pequeño. Aquí están a escala entre ellos (el Sol no cabe: ¡sería 109 veces más ancho que la Tierra!).</p>
+      <div class="sizes" id="sizes"></div>
+      <div class="nums" style="margin-top:12px" id="sizeFacts"></div>
+    </div>
+  </div>
+
+  <div id="s-order" class="sp" hidden>
+    <div class="card">
+      <h3>Ordena los planetas desde el Sol ☀️</h3>
+      <p class="note" style="margin-top:0">Toca los planetas en orden, del más cercano al más lejano. Pista: Mi Vieja Tía María Jamás Supo Usar Netflix.</p>
+      <div class="porder" id="poBuilt"><span style="font-size:30px">☀️</span></div>
+      <div class="tiles" id="poTiles"></div>
+      <div class="row"><button class="btn ghost" id="poReset">↺ Empezar de nuevo</button></div>
+      <p class="msg" id="poMsg"></p>
+    </div>
+  </div>
+
+  <div id="s-who" class="sp" hidden>
+    <div class="card" style="max-width:760px">
+      <h3>¿Quién soy? 🕵️</h3>
+      <p class="q" id="whoQ"></p>
+      <div class="row" style="margin-bottom:10px"><button class="btn ghost" id="whoSay">🔊 Escuchar</button><span class="note" id="whoCount" style="margin:0"></span></div>
+      <div class="opts" id="whoOpts"></div>
+      <p class="msg" id="whoMsg"></p>
+    </div>
+  </div>
+
+  <div id="s-rocket" class="sp" hidden>
+    <div class="grid2">
+      <div class="space" id="spaceB"></div>
+      <div class="card">
+        <h3>Misión cohete 🚀</h3>
+        <p class="q" id="rkQ"></p>
+        <div class="row"><button class="btn ghost" id="rkSay">🔊 Escuchar misión</button></div>
+        <p class="msg" id="rkMsg"></p>
+        <p class="note">Toca el planeta correcto en el mapa y el cohete volará hasta allá. Algunas misiones vienen en inglés.</p>
+        <div class="nums" style="margin-top:10px"><div>Misiones cumplidas<b id="rkOk">0</b></div><div>Combustible ⛽<b id="rkFuel">5</b></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ======================= FÚTBOL ======================= -->
 <section id="futbol" class="page" hidden>
   <h2>Copa de penaltis</h2>
@@ -537,7 +621,7 @@ const setMsg=(id,ok,txt)=>{const m=$(id);m.className='msg '+(ok===null?'':ok?'ok
 
 /* ---------- sonido, voz, estrellas ---------- */
 let soundOn=true,ac=null;
-const AREAS={musica:'🎹 Música',lectura:'📖 Lectura',escritura:'✏️ Escritura',english:'🇺🇸 English',futbol:'⚽ Fútbol'};
+const AREAS={musica:'🎹 Música',lectura:'📖 Lectura',escritura:'✏️ Escritura',english:'🇺🇸 English',espacio:'🪐 Espacio',futbol:'⚽ Fútbol'};
 let stars=store.get('zonaAventurasStars2',{musica:0,lectura:0,escritura:0,english:0,futbol:0});
 const total=()=>Object.values(stars).reduce((a,b)=>a+b,0);
 function showStars(){$('#stars').textContent='⭐ '+total();$('#prog').innerHTML=Object.entries(AREAS).map(([k,v])=>`<div>${v}<b>⭐ ${stars[k]||0}</b></div>`).join('')}
@@ -550,7 +634,7 @@ function click(when,acc){tone(acc?1200:800,.06,when,.25)}
 const beep=ok=>ok?[523,659,784].forEach((f,i)=>tone(f,.22,i*.08)):tone(185,.35);
 
 /* ---------- navegación ---------- */
-const PAGES=['musica','lectura','escritura','english','futbol'];
+const PAGES=['musica','lectura','escritura','english','espacio','futbol'];
 function openPage(t){$$('.tab').forEach(x=>x.setAttribute('aria-selected',x.dataset.t===t));$$('.page').forEach(s=>s.hidden=s.id!==t);if(t==='escritura')setTimeout(sizeBoard,30);try{history.replaceState(null,'','#'+t)}catch(e){}}
 $$('.tab').forEach(b=>b.onclick=()=>openPage(b.dataset.t));
 $$('.seg[data-seg]').forEach(seg=>seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!seg.contains(b))return;[...seg.children].forEach(x=>x.setAttribute('aria-pressed',x===b));if(b.dataset.p){[...seg.children].forEach(x=>{const p=document.getElementById(x.dataset.p);if(p)p.hidden=x!==b});if(b.dataset.p==='w-trace')setTimeout(sizeBoard,30)}seg.dispatchEvent(new CustomEvent('segchange',{detail:b}))}));
@@ -882,8 +966,9 @@ function renderQ(){renderScore();resetPitch();locked=false;$('#qNext').hidden=tr
   $('#qBox').innerHTML=`<p class="q">${w?'🏆 ¡Ganaste!':'💪 ¡Buen partido!'} Julián ${gJ} – ${gP} Portero</p><button class="btn g" id="again">Jugar otra tanda</button>`;$('#again').onclick=newMatch;if(w)addStars(2,'futbol');return}
  cur=deck[shot];const ans=cur.o[0];cur.opts=shuf(cur.o);cur.ans=ans;
  $('#qBox').innerHTML=`<span class="note">Tiro ${shot+1} de 5 · ${cur.k} · nivel ${cur.lv}</span><p class="q">${esc(cur.q)}</p>${cur.staff?staffSvg(cur.staff):''}${cur.say?'<button class="btn" id="qSay" style="margin-bottom:10px">🔊 Listen</button>':''}<div class="opts">${cur.opts.map((o,i)=>`<button class="opt ${cur.big?'big':''}" data-i="${i}">${esc(o)}</button>`).join('')}</div>`;
- if(cur.say){$('#qSay').onclick=()=>say(cur.say,'en');setTimeout(()=>say(cur.say,'en'),300)}
- if(cur.staff)setTimeout(()=>tone(N[cur.staff].f,.6),200)}
+ const sw=cur.say,st=cur.staff;
+ if(sw){$('#qSay').onclick=()=>say(sw,'en');setTimeout(()=>say(sw,'en'),300)}
+ if(st)setTimeout(()=>tone(N[st].f,.6),200)}
 $('#qBox').onclick=e=>{const b=e.target.closest('.opt');if(!b||locked)return;locked=true;const ok=cur.opts[+b.dataset.i]===cur.ans;b.classList.add(ok?'right':'wrong');if(!ok)$$('#qBox .opt').find(x=>x.textContent===cur.ans)?.classList.add('right');
  const side=Math.random()<.5?-1:1;
  if(ok){$('#ball').style.transform=`translate(${side*130}px,-200px) scale(.7)`;$('#keeper').style.transform=`translate(${-side*90}px,10px)`;gJ++;res[shot]=1;setTimeout(()=>{$('#golTxt').classList.add('show');say('¡Gol!','es')},600);setMsg('#qMsg',true,'¡Golazo! +1 ⭐');addStars(1,'futbol')}
@@ -892,6 +977,76 @@ $('#qBox').onclick=e=>{const b=e.target.closest('.opt');if(!b||locked)return;loc
 $('#qNext').onclick=renderQ;
 $('[data-seg=f]').addEventListener('segchange',e=>{fMode=e.detail.dataset.v;cupI=0;cupRes=[];newMatch()});
 newMatch();
+
+/* ---------- SISTEMA SOLAR ---------- */
+const PL=[
+ {id:'mercurio',es:'Mercurio',en:'Mercury',c:'#B5A99A',r:5,dist:'58 millones de km',year:'88 días',moons:'0',rel:.38,f:['Es el planeta más cercano al Sol.','Es el más pequeño de los ocho.','Da la vuelta al Sol muy rápido: su año dura solo 88 días.','Está lleno de cráteres, como la Luna.']},
+ {id:'venus',es:'Venus',en:'Venus',c:'#E8C27A',r:8,dist:'108 millones de km',year:'225 días',moons:'0',rel:.95,f:['Es el planeta más caliente: unos 465 °C.','Sus nubes atrapan el calor como una cobija.','Gira al revés que casi todos los planetas.','Es el punto más brillante del cielo después de la Luna.']},
+ {id:'tierra',es:'Tierra',en:'Earth',c:'#3D8BFD',r:8,dist:'150 millones de km',year:'365 días',moons:'1',rel:1,f:['¡Es nuestra casa!','Es el único planeta conocido con vida.','Tiene agua líquida en océanos, ríos y lagos, como el río Sinú.','La luz del Sol tarda unos 8 minutos en llegar hasta aquí.']},
+ {id:'marte',es:'Marte',en:'Mars',c:'#D9573B',r:6,dist:'228 millones de km',year:'687 días',moons:'2',rel:.53,f:['Lo llaman el planeta rojo por el óxido de hierro de su suelo.','Tiene el volcán más grande del sistema solar: el monte Olimpo.','Tiene dos lunitas: Fobos y Deimos.','Hay robots explorándolo, como el Perseverance.']},
+ {id:'jupiter',es:'Júpiter',en:'Jupiter',c:'#D8A46B',r:18,dist:'778 millones de km',year:'12 años',moons:'más de 90',rel:11.2,f:['Es el planeta más grande: le cabrían más de 1.000 Tierras.','Tiene una tormenta gigante llamada la Gran Mancha Roja.','Es un planeta de gas: no tiene suelo para pararse.','Tiene muchísimas lunas.']},
+ {id:'saturno',es:'Saturno',en:'Saturn',c:'#E6C98C',r:15,ring:1,dist:'1.400 millones de km',year:'29 años',moons:'más de 200',rel:9.4,f:['Es famoso por sus anillos de hielo y roca.','Es tan liviano para su tamaño que flotaría en una piscina gigante.','Es el planeta con más lunas.','También es un planeta de gas.']},
+ {id:'urano',es:'Urano',en:'Uranus',c:'#8FD6E0',r:11,dist:'2.900 millones de km',year:'84 años',moons:'28',rel:4,f:['Gira acostado, como una pelota rodando.','Es de color azul verdoso por un gas llamado metano.','Es muy, muy frío.','Fue el primer planeta descubierto con telescopio.']},
+ {id:'neptuno',es:'Neptuno',en:'Neptune',c:'#3E66D8',r:11,dist:'4.500 millones de km',year:'165 años',moons:'16',rel:3.9,f:['Es el planeta más lejano del Sol.','Tiene los vientos más fuertes del sistema solar.','Es azul intenso.','Desde que lo descubrieron solo ha dado una vuelta al Sol.']}
+];
+const SUN={es:'Sol',en:'Sun',c:'#FFC93C'};
+function buildSpace(el,id){const W=800,H=500,cx=400,cy=250;let s=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-label="Mapa del sistema solar"><defs><radialGradient id="sun${id}"><stop offset="0" stop-color="#FFF6B0"/><stop offset=".6" stop-color="#FFC93C"/><stop offset="1" stop-color="#FF8A1F"/></radialGradient></defs>`;
+ let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;for(let i=0;i<90;i++)s+=`<circle cx="${(rnd()*W).toFixed(0)}" cy="${(rnd()*H).toFixed(0)}" r="${(rnd()*1.4+.3).toFixed(1)}" fill="#fff" opacity="${(rnd()*.6+.2).toFixed(2)}"/>`;
+ PL.forEach((p,i)=>{const rx=62+i*43,ry=rx*.42;s+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="1.5"/>`});
+ s+=`<g class="pl" data-i="sun"><circle cx="${cx}" cy="${cy}" r="34" fill="url(#sun${id})"/><circle cx="${cx}" cy="${cy}" r="44" fill="#FFC93C" opacity=".15"/></g>`;
+ PL.forEach((p,i)=>{s+=`<g class="pl" data-i="${i}" id="${id}p${i}"><circle r="${p.r+22}" fill="transparent"/>${p.ring?`<ellipse rx="${p.r*2}" ry="${p.r*.55}" fill="none" stroke="#C9A96A" stroke-width="4"/>`:''}<circle class="body" r="${p.r}" fill="${p.c}"/><text class="lbl" y="${p.r+16}" text-anchor="middle">${p.es}</text></g>`});
+ s+=`<g id="${id}rk" style="display:none"><text font-size="30" text-anchor="middle" dominant-baseline="middle">🚀</text></g>`;
+ el.innerHTML=s+'</svg>'}
+buildSpace($('#spaceA'),'A');buildSpace($('#spaceB'),'B');
+const ang=PL.map((_,i)=>i*1.3+.5),per=[.24,.62,1,1.88,11.9,29.4,84,165];
+let rkPos=null,rkAnim=null;
+function placePlanets(){['A','B'].forEach(id=>PL.forEach((p,i)=>{const rx=62+i*43,ry=rx*.42,x=400+rx*Math.cos(ang[i]),y=250+ry*Math.sin(ang[i]);const g=document.getElementById(id+'p'+i);if(g)g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`)}))}
+const planetXY=(i)=>{const rx=62+i*43,ry=rx*.42;return[400+rx*Math.cos(ang[i]),250+ry*Math.sin(ang[i])]};
+let lastT=0;const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function spin(t){const dt=Math.min(50,t-(lastT||t));lastT=t;if(!$('#espacio').hidden&&!still){PL.forEach((_,i)=>ang[i]+=dt*.00045/Math.sqrt(per[i]));placePlanets();if(rkAnim)rkAnim(t)}requestAnimationFrame(spin)}
+placePlanets();requestAnimationFrame(spin);
+function showPlanet(i,quiet){$$('#spaceA .pl').forEach(g=>g.classList.toggle('sel',g.dataset.i===String(i)));
+ if(i==='sun'){$('#plInfo').innerHTML=`<div class="sp-head"><div class="ball" style="background:radial-gradient(#FFF6B0,#FFC93C 60%,#FF8A1F)"></div><div><h3>Sol</h3><span>Sun · una estrella</span></div></div><ul class="facts"><li>El Sol es una estrella, ¡no un planeta!</li><li>Es tan grande que le cabrían más de un millón de Tierras.</li><li>Nos da luz y calor; sin él no habría vida.</li><li>Todos los planetas giran a su alrededor.</li></ul><div class="row"><button class="btn ghost" data-say="Sol" data-l="es">🔊 Sol</button><button class="btn ghost" data-say="Sun" data-l="en">🔊 Sun</button></div>`;if(!quiet)say('El Sol es una estrella','es');return}
+ const p=PL[i];$('#plInfo').innerHTML=`<div class="sp-head"><div class="ball" style="background:${p.c}"></div><div><span>Planeta ${i+1} desde el Sol</span><h3>${p.es}</h3><span>${p.en}</span></div></div><ul class="facts">${p.f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="nums"><div>Distancia al Sol<b>${p.dist}</b></div><div>Su año dura<b>${p.year}</b></div><div>Lunas<b>${p.moons}</b></div><div>Tamaño (Tierra = 1)<b>${p.rel}</b></div></div><div class="row"><button class="btn ghost" data-say="${p.es}" data-l="es">🔊 ${p.es}</button><button class="btn ghost" data-say="${p.en}" data-l="en">🔊 ${p.en}</button><button class="btn p" id="plRead">🗣️ Léeme</button></div>`;
+ $('#plRead').onclick=()=>say(p.es+'. '+p.f.join(' '),'es');if(quiet)return;say(p.es,'es');
+ const seen=store.get('zonaPlanetas',[]);if(!seen.includes(p.id)){seen.push(p.id);store.set('zonaPlanetas',seen);addStars(1,'espacio')}}
+$('#spaceA').onclick=e=>{const g=e.target.closest('.pl');if(g)showPlanet(g.dataset.i==='sun'?'sun':+g.dataset.i)};
+$('#plInfo').addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say,b.dataset.l)});
+showPlanet(2,true);
+/* tamaños */
+$('#sizes').innerHTML=PL.map(p=>`<div><i style="width:${Math.max(6,p.rel*13)}px;height:${Math.max(6,p.rel*13)}px;background:${p.c}"></i>${p.es}</div>`).join('');
+$('#sizeFacts').innerHTML=[['El más grande','Júpiter'],['El más pequeño','Mercurio'],['El más caliente','Venus'],['El más lejano','Neptuno'],['El de los anillos','Saturno'],['Nuestro hogar','Tierra']].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('');
+/* ordena */
+let poN=0;
+function newPo(){poN=0;$('#poBuilt').innerHTML='<span style="font-size:30px">☀️</span>';$('#poTiles').innerHTML=shuf(PL.map((p,i)=>[p,i])).map(([p,i])=>`<button class="pchip" data-i="${i}"><i style="background:${p.c}"></i>${p.es}</button>`).join('');setMsg('#poMsg',null,'')}
+$('#poTiles').onclick=e=>{const b=e.target.closest('.pchip');if(!b||b.disabled)return;const i=+b.dataset.i;
+ if(i===poN){b.disabled=true;$('#poBuilt').insertAdjacentHTML('beforeend',`<span class="pchip" style="cursor:default"><i style="background:${PL[i].c}"></i>${PL[i].es}</span>`);say(PL[i].es,'es');tone(N[KEYS[3+Math.min(i,7)]].f,.25);poN++;
+  if(poN===8){setMsg('#poMsg',true,'¡Perfecto! Ordenaste los 8 planetas. +5 ⭐');addStars(5,'espacio');say('¡Muy bien! Mercurio, Venus, Tierra, Marte, Júpiter, Saturno, Urano y Neptuno','es')}else setMsg('#poMsg',true,`¡Bien! ${PL[i].es} es el número ${i+1}.`)}
+ else{beep(false);setMsg('#poMsg',false,`Ese no va todavía. ¿Cuál sigue después de ${poN?PL[poN-1].es:'el Sol'}?`)}};
+$('#poReset').onclick=newPo;newPo();
+/* ¿quién soy? */
+const WHO=[['Soy el planeta más cercano al Sol y el más pequeño.',0],['Soy el planeta más caliente porque mis nubes atrapan el calor.',1],['Soy tu casa. Tengo agua, aire y una Luna.',2],['Me dicen el planeta rojo y tengo el volcán más grande.',3],['Soy el planeta más grande y tengo una tormenta gigante.',4],['Tengo unos anillos hermosos de hielo y roca.',5],['Giro acostado y soy azul verdoso.',6],['Soy el planeta más lejano del Sol y tengo vientos muy fuertes.',7],['Mi año dura solo 88 días.',0],['Tengo dos lunitas llamadas Fobos y Deimos.',3],['Soy el planeta número 3 desde el Sol.',2],['Soy el sexto planeta y el que tiene más lunas.',5],['En inglés me llaman "Mars".',3],['En inglés me llaman "Earth".',2],['Soy el planeta número 5 y estoy hecho de gas.',4],['Gira al revés que casi todos los demás.',1]];
+let who=null,whoN=0;
+function newWho(){who=pick(WHO);$('#whoQ').textContent=who[0];const o=shuf([who[1],...shuf([0,1,2,3,4,5,6,7].filter(x=>x!==who[1])).slice(0,3)]);$('#whoOpts').innerHTML=o.map(i=>`<button class="opt pchip" style="border-radius:18px;justify-content:center" data-i="${i}"><i style="background:${PL[i].c}"></i>${PL[i].es}</button>`).join('');setMsg('#whoMsg',null,'');$('#whoCount').textContent=whoN?`Aciertos: ${whoN}`:''}
+$('#whoSay').onclick=()=>say(who[0],'es');
+$('#whoOpts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const ok=+b.dataset.i===who[1];b.classList.add(ok?'right':'wrong');beep(ok);setMsg('#whoMsg',ok,ok?`¡Sí! Soy ${PL[who[1]].es} (${PL[who[1]].en}). +1 ⭐`:'¡No soy ese! Lee la pista otra vez.');if(ok){whoN++;addStars(1,'espacio');say(PL[who[1]].es,'es');setTimeout(newWho,1500)}};
+newWho();
+/* misión cohete */
+const RK=[['Vuela al planeta rojo.',3,'es'],['Vuela al planeta más grande.',4,'es'],['Vuela al planeta de los anillos.',5,'es'],['Vuela al planeta más cercano al Sol.',0,'es'],['Vuela al planeta más caliente.',1,'es'],['Vuela al planeta más lejano.',7,'es'],['Vuela al planeta que gira acostado.',6,'es'],['Regresa a casa, a la Tierra.',2,'es'],['Fly to Earth!',2,'en'],['Fly to Mars!',3,'en'],['Fly to Jupiter!',4,'en'],['Fly to Saturn!',5,'en'],['Fly to Neptune!',7,'en'],['Vuela al planeta número 6.',5,'es'],['Vuela al planeta número 2.',1,'es']];
+let rk=null,rkOk=0,rkFuel=5,rkBusy=false;rkPos=[400,250];
+function newRk(){rk=pick(RK);$('#rkQ').textContent=(rk[2]==='en'?'🇺🇸 ':'')+rk[0];setMsg('#rkMsg',null,'')}
+function drawRk(x,y,a){const g=document.getElementById('Brk');g.style.display='';g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a})`)}
+$('#rkSay').onclick=()=>say(rk[0],rk[2]);
+$('#spaceB').onclick=e=>{const g=e.target.closest('.pl');if(!g||rkBusy||g.dataset.i==='sun')return;const i=+g.dataset.i;
+ if(rkFuel<=0){rkFuel=5;rkOk=0;$('#rkFuel').textContent=rkFuel;$('#rkOk').textContent=rkOk}
+ rkBusy=true;const from=rkPos.slice(),t0=performance.now();
+ rkAnim=t=>{const k=Math.min(1,(t-t0)/1100),to=planetXY(i),x=from[0]+(to[0]-from[0])*k,y=from[1]+(to[1]-from[1])*k-Math.sin(k*Math.PI)*40;drawRk(x,y,Math.atan2(to[1]-from[1],to[0]-from[0])*180/Math.PI+45);if(k>=1){rkAnim=null;rkPos=to;rkBusy=false;land(i)}};
+ if(still){rkAnim(t0+2000)}};
+function land(i){const ok=i===rk[1];beep(ok);
+ if(ok){rkOk++;$('#rkOk').textContent=rkOk;setMsg('#rkMsg',true,`¡Llegaste a ${PL[i].es}! +1 ⭐`);addStars(1,'espacio');say('¡Llegamos a '+PL[i].es+'!','es');if(rkOk%5===0){addStars(3,'espacio');setMsg('#rkMsg',true,`¡${rkOk} misiones! Eres un astronauta de verdad. +3 ⭐ extra`)}setTimeout(newRk,1600)}
+ else{rkFuel--;$('#rkFuel').textContent=rkFuel;setMsg('#rkMsg',false,rkFuel>0?`Esto es ${PL[i].es}. ¡No era aquí! Te queda ⛽ ${rkFuel}.`:'¡Sin combustible! Toca un planeta para recargar y empezar otra vez.')}}
+newRk();
+$('[data-seg=s]').addEventListener('segchange',e=>{if(e.detail.dataset.p==='s-order'&&poN===8)newPo()});
 
 /* ---------- confeti ---------- */
 function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=$('#conf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;const cols=['#FFD124','#FF5E7E','#2EC4B6','#9B5DE5','#20BF55'];const P=Array.from({length:50},()=>({x:Math.random()*c.width,y:-20-Math.random()*100,v:2+Math.random()*4,r:4+Math.random()*5,c:pick(cols),a:Math.random()*6}));let t=0;(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y+=p.v;p.a+=.1;x.fillStyle=p.c;x.fillRect(p.x+Math.sin(p.a)*8,p.y,p.r,p.r*1.6)});if(++t<100)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})()}
