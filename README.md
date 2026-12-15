@@ -17,6 +17,11 @@ cada `git push` a `main` publica el sitio en **https://estudiojulian.vercel.app*
     └── cuadernillo_escritura.pdf   ← 27 hojas para imprimir
 ```
 
+## Instalar como aplicación
+
+El sitio es una app web instalable (PWA): `manifest.webmanifest`, `icons/` y `sw.js` (funciona sin internet después de la primera visita).
+Al cambiar archivos grandes, sube la versión `CACHE` en `sw.js`.
+
 ## Pendiente
 
 - Subir a `colegio/recursos/` las evaluaciones imprimibles y PDF originales del Periodo III
