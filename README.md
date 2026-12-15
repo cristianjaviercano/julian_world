@@ -1,34 +1,30 @@
-# Julian World · ¡Super Julián Estudia!
+# Julian World
 
-Plataforma de estudio de Julián. Este repositorio se publica solo en Vercel (proyecto `julian-world`) con cada `git push` a `main`.
-
-Mientras los archivos originales de "¡Super Julián Estudia!" no estén en el repositorio, `src/vercel.json` los toma
-del sitio anterior (**estudiojulian.vercel.app**) mediante *rewrites*: `/estudio/` muestra su portada y `/math`, `/english`,
-`/literature` y `/social_studies` sus materias.
+Zona de estudio completa de Julián. Este repositorio está conectado al proyecto `estudio_julian` de Vercel:
+cada `git push` a `main` publica el sitio en **https://estudiojulian.vercel.app**.
 
 ## Estructura
 
 ```
-src/                      ← carpeta raíz que publica Vercel (Root Directory = src)
-├── index.html            ← inicio de Julian World (tarjetas hacia cada sección)
-├── vercel.json           ← cleanUrls + rewrites al sitio anterior
-├── math/  social_studies/  english/  literature/   ← materias del Periodo III (pendiente de subir)
-└── zona_aventuras/       ← módulo nuevo
-    ├── index.html        ← Música (piano, guitarra, acordeón, acordes, oído, ritmo),
-    │                       Lectura (9 cuentos + cronómetro), Escritura, English,
-    │                       Sistema Solar (explorar, tamaños, Ordena, ¿Quién soy?, Misión cohete),
-    │                       Copa de penaltis
+src/                         ← carpeta que publica Vercel (Root Directory = src)
+├── index.html               ← inicio de Julian World (tarjetas hacia cada sección)
+├── vercel.json              ← cleanUrls
+├── colegio/index.html       ← Colegio · Periodo III: Matemáticas, Sociales, English (Units 6–7) y Lenguaje,
+│                              con las lecciones de las guías y juegos para cada tema
+└── zona_aventuras/
+    ├── index.html           ← Música (piano, guitarra, acordeón, acordes, oído, ritmo), Lectura (9 cuentos + cronómetro),
+    │                          Escritura, English con canciones, Sistema Solar y Copa de penaltis
     └── cuadernillo_escritura.pdf   ← 27 hojas para imprimir
 ```
 
 ## Pendiente
 
-1. Subir el contenido original de "¡Super Julián Estudia!" a `src/estudio/` (portada y carpetas de materias).
-2. Quitar de `src/vercel.json` los rewrites hacia estudiojulian.vercel.app.
+- Subir a `src/colegio/recursos/` las evaluaciones imprimibles y PDF originales del Periodo III
+  (están en `~/Documents/estudio_julian` del computador y en el despliegue anterior de Vercel).
 
 ## Datos que guarda el navegador
 
-Estrellas, diario, historial de lectura, planetas visitados y configuración del acordeón se guardan en el navegador del dispositivo
-(`zonaAventurasStars2`, `zonaDiario`, `zonaLecturaPPM`, `zonaPlanetas`, `zonaAcordeon`).
+Estrellas, diario, historial de lectura, planetas visitados y configuración del acordeón se guardan en el navegador
+del dispositivo (`zonaAventurasStars2`, `colegioStars`, `zonaDiario`, `zonaLecturaPPM`, `zonaPlanetas`, `zonaAcordeon`).
 
 Datos del Sistema Solar: NASA Science, https://science.nasa.gov/solar-system/

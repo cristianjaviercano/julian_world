@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FF5E7E">
+<title>Colegio · Periodo III</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFDF7;--card:#fff;--ink:#2D3748;--mut:#5d6b80;--math:#FF5E7E;--mathD:#D63353;--soc:#FFA41B;--socD:#D67E00;--eng:#2EC4B6;--engD:#1F968B;--lit:#9B5DE5;--litD:#7226C2;--star:#FFD124;--ok:#20BF55;--bad:#FF4757;--line:#ECE6D6;--sh:0 10px 25px rgba(0,0,0,.08),0 4px 10px rgba(0,0,0,.04);--c:var(--math);--cD:var(--mathD)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button{font-family:Fredoka,Nunito,system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+header{background:var(--c);color:#fff;padding-top:20px;transition:background .3s}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;justify-content:space-between}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:700}
+.sub{margin:4px 0 0;font-size:16px;opacity:.95}
+.hud{display:flex;gap:10px;flex-wrap:wrap}
+.pill{background:#fff;color:var(--ink);border:0;border-radius:999px;padding:8px 16px;font-size:18px;font-weight:700;box-shadow:var(--sh);cursor:pointer;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.tabs{display:flex;gap:6px;margin-top:16px;overflow-x:auto;scrollbar-width:none}
+.tab{flex:0 0 auto;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:18px;font-weight:600;padding:12px 16px;border-radius:18px 18px 0 0;cursor:pointer;min-height:48px}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
+main{padding-block:20px 40px}
+h2{font-size:30px;line-height:1.1;margin:0 0 6px}
+h3{font-size:21px;margin:0 0 8px;line-height:1.2}
+.intro{margin:0 0 14px;color:var(--mut);max-width:72ch}
+.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-bottom:18px}
+details.ls{background:#fff;border-radius:20px;box-shadow:var(--sh);padding:12px 16px;border-top:6px solid var(--c)}
+details.ls summary{cursor:pointer;font:600 18px Fredoka;list-style:none;display:flex;justify-content:space-between;gap:8px}
+details.ls summary::after{content:"＋";color:var(--c)}
+details.ls[open] summary::after{content:"－"}
+details.ls p,details.ls li{font-size:16px}
+details.ls ul{padding-left:20px;margin:6px 0}
+.say{border:0;background:#F3EEE1;border-radius:10px;padding:4px 10px;cursor:pointer;font:600 14px Fredoka;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:3px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:16px;font-weight:600;cursor:pointer;min-height:44px;color:var(--ink)}
+.chip[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,#fff)}
+.card{background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:18px}
+.game{max-width:820px}
+.btn{border:0;border-radius:16px;padding:11px 17px;font-size:17px;font-weight:600;cursor:pointer;min-height:48px;color:#fff;background:var(--c);box-shadow:0 4px 0 var(--cD);display:inline-flex;align-items:center;gap:6px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--cD)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--line);border:2px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.q{font-size:22px;font-family:Fredoka;font-weight:600;margin:6px 0 14px;line-height:1.3}
+.big{font-size:44px;text-align:center;margin:4px 0 10px;line-height:1.2}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{border:3px solid var(--line);background:#fff;border-radius:18px;padding:11px;font:600 20px Fredoka;cursor:pointer;min-height:58px;color:var(--ink)}
+.opt.right{border-color:var(--ok);background:#E7F9EE}.opt.wrong{border-color:var(--bad);background:#FFECEE}
+.msg{min-height:28px;font-weight:800;margin-top:10px}
+.msg.ok{color:var(--ok)}.msg.no{color:var(--bad)}
+.note{font-size:14px;color:var(--mut);margin:8px 0 0}
+input[type=text],textarea{font:700 20px Nunito;padding:10px 14px;border-radius:14px;border:3px solid var(--line);color:var(--ink);background:#fff;width:100%;max-width:360px}
+textarea{max-width:none;min-height:70px;font-size:17px}
+input:focus,textarea:focus{outline:none;border-color:var(--c)}
+.count{display:flex;gap:6px;align-items:center;font:600 15px Fredoka;color:var(--mut)}
+/* base 10 */
+.b10{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;min-height:120px;background:#FFF8F0;border-radius:18px;padding:12px;margin:10px 0}
+.b10 .grp{display:flex;flex-wrap:wrap;gap:4px;align-items:flex-end;max-width:100%}
+.plate{width:46px;height:46px;background:repeating-linear-gradient(0deg,#20BF55 0 4px,#1a9c46 4px 4.6px),#20BF55;border-radius:4px;border:2px solid #158a3c}
+.rod{width:9px;height:46px;background:repeating-linear-gradient(0deg,#FF5E7E 0 4px,#d63353 4px 4.6px);border-radius:2px;border:1px solid #b8233f}
+.cube{width:9px;height:9px;background:#3D8BFD;border-radius:2px;border:1px solid #2563c9}
+.ctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ctl div{background:#fff;border:3px solid var(--line);border-radius:16px;padding:8px;text-align:center}
+.ctl b{display:block;font:700 30px Fredoka}
+.ctl button{width:44px;height:44px;border-radius:12px;border:0;background:#F3EEE1;font:700 22px Fredoka;cursor:pointer;color:var(--ink)}
+.cols{display:grid;grid-template-columns:auto repeat(3,64px);gap:6px;justify-content:start;font:700 32px Fredoka;align-items:center;margin:10px 0}
+.cols span{text-align:center}
+.cols .h{font-size:15px;color:var(--mut)}
+.cols input{width:64px;height:60px;text-align:center;font:700 30px Fredoka;padding:0;border-radius:12px}
+.cols hr{grid-column:1/-1;border:0;border-top:4px solid var(--ink);margin:2px 0;width:100%}
+.sym{display:grid;grid-template-columns:repeat(8,minmax(0,40px));gap:3px;position:relative;width:fit-content;margin:10px 0}
+.sym button{aspect-ratio:1;border:1px solid #ddd;background:#fff;border-radius:4px;cursor:pointer;padding:0;width:100%}
+.sym button.on{background:var(--c)}
+.sym button.fixed{cursor:default}
+.sym::after{content:"";position:absolute;left:50%;top:-6px;bottom:-6px;border-left:4px dashed var(--ink);transform:translateX(-2px);pointer-events:none}
+.ruler{width:100%;max-width:640px;height:auto;display:block;margin:8px 0}
+.seq{display:flex;flex-wrap:wrap;gap:8px;font:700 28px Fredoka;margin:6px 0 14px}
+.seq span{background:#fff;border:3px solid var(--line);border-radius:14px;padding:6px 12px}
+.seq span.gap{border-style:dashed;border-color:var(--c);color:var(--c)}
+.letter{background:#FFFBEA;border-radius:18px;padding:14px;display:grid;gap:8px}
+.letter span{display:block;border:2px dashed #e0d5ad;border-radius:12px;padding:8px 12px;font-size:16px;cursor:pointer;background:#fff}
+.letter span.done{border-style:solid;border-color:var(--ok);background:#E7F9EE;cursor:default}
+.letter span.done b{color:var(--ok)}
+.text{font-size:20px;line-height:1.7;background:#F3FBFA;border-radius:16px;padding:12px 16px;margin:0 0 14px}
+.prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:26px}
+.prog div{background:#fff;border-radius:16px;padding:10px 14px;box-shadow:var(--sh);font:600 16px Fredoka}
+.prog b{font-size:22px;display:block}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.sym{grid-template-columns:repeat(8,minmax(0,34px))}.cols{grid-template-columns:auto repeat(3,54px)}.cols input{width:54px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Colegio · Periodo III</h1>
+        <p class="sub">Matemáticas, Sociales, English y Lenguaje de 1° de primaria</p>
+      </div>
+      <div class="hud">
+        <a class="pill" href="/">🏠 Inicio</a>
+        <button class="pill" id="snd">🔊 Sonido</button>
+        <span class="pill" id="stars">⭐ 0</span>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab" data-t="math" aria-selected="true">➗ Matemáticas</button>
+      <button class="tab" data-t="soc" aria-selected="false">🌍 Sociales</button>
+      <button class="tab" data-t="eng" aria-selected="false">🦁 English</button>
+      <button class="tab" data-t="lit" aria-selected="false">📚 Lenguaje</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <h2 id="subTitle"></h2>
+  <p class="intro" id="subIntro"></p>
+  <div class="lessons" id="lessons"></div>
+  <h3>Juegos y práctica</h3>
+  <div class="chips" id="acts"></div>
+  <div class="card game" id="game"></div>
+  <div class="prog" id="prog"></div>
+  <p class="note">Contenidos basados en las guías del Periodo III (Matemáticas pág. 125–128, Social Studies pág. 38–63, English Cambridge Level Up 1 Units 6 y 7, Lenguaje). Las evaluaciones imprimibles del colegio se pueden agregar en la carpeta <b>colegio/recursos</b> del repositorio.</p>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const rint=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let soundOn=true,ac=null,G=0;
+const later=(fn,ms)=>{const g=G;setTimeout(()=>{if(g===G)fn()},ms)};
+function say(t,lang){if(!soundOn)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang==='en'?'en-US':'es-ES';u.rate=lang==='en'?.8:.9;const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith(u.lang.slice(0,2)));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function tone(f,d=.2,w=0){if(!soundOn)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const t=ac.currentTime+w,o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d+.05)}catch(e){}}
+const beep=ok=>ok?[523,659,784].forEach((f,i)=>tone(f,.2,i*.08)):tone(185,.3);
+$('#snd').onclick=()=>{soundOn=!soundOn;$('#snd').textContent=soundOn?'🔊 Sonido':'🔇 Silencio';if(!soundOn)try{speechSynthesis.cancel()}catch(e){}};
+const NAMES={math:'➗ Matemáticas',soc:'🌍 Sociales',eng:'🦁 English',lit:'📚 Lenguaje'};
+let stars=store.get('colegioStars',{math:0,soc:0,eng:0,lit:0}),sub='math';
+function showStars(){$('#stars').textContent='⭐ '+Object.values(stars).reduce((a,b)=>a+b,0);$('#prog').innerHTML=Object.entries(NAMES).map(([k,v])=>`<div>${v}<b>⭐ ${stars[k]||0}</b></div>`).join('')}
+function addStar(n=1){stars[sub]=(stars[sub]||0)+n;store.set('colegioStars',stars);showStars()}
+showStars();
+const setMsg=(ok,t)=>{const m=$('#msg');if(!m)return;m.className='msg '+(ok===null?'':ok?'ok':'no');m.textContent=t};
+
+/* ---------- número a palabras ---------- */
+function numES(n){const U=['','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'];
+ const D=['','','','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa'];
+ const C=['','ciento','doscientos','trescientos','cuatrocientos','quinientos','seiscientos','setecientos','ochocientos','novecientos'];
+ if(n===100)return 'cien';const c=Math.floor(n/100),r=n%100;let s=C[c];
+ if(r){let t=r<30?U[r]:D[Math.floor(r/10)]+(r%10?' y '+U[r%10]:'');s=(s?s+' ':'')+t}return s}
+
+/* ---------- motores de juego ---------- */
+function mcGame(bank,opt={}){let it=null,n=0;const lang=opt.lang||'es';
+ function next(){it=typeof bank==='function'?bank():pick(bank);const o=shuf([it.a,...shuf(it.o).slice(0,opt.k||3)]);
+  $('#game').innerHTML=`${opt.title?`<h3>${opt.title}</h3>`:''}${it.pre||''}<p class="q">${esc(it.q)}</p>${it.big?`<div class="big">${it.big}</div>`:''}<div class="row" style="margin-bottom:10px"><button class="btn ghost" id="sayQ">🔊 Escuchar</button><span class="count">Aciertos: ${n}</span></div><div class="opts">${o.map(x=>`<button class="opt">${esc(x)}</button>`).join('')}</div><p class="msg" id="msg"></p>`;
+  $('#sayQ').onclick=()=>say(it.say||it.q.replace(/_+/g,'…'),it.lang||lang);
+  $('#game .opts').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.closest('.opts').dataset.done)return;const ok=b.textContent===it.a;b.classList.add(ok?'right':'wrong');beep(ok);
+   if(ok){b.closest('.opts').dataset.done=1;n++;addStar();setMsg(true,(it.ok||'¡Muy bien!')+' +1 ⭐');if(it.after)say(it.after,it.lang||lang);later(next,1500)}else setMsg(false,it.hint||'Inténtalo otra vez')}}
+ next()}
+function typeGame(bank,opt={}){let it=null,n=0;
+ function next(){it=pick(bank);$('#game').innerHTML=`${opt.title?`<h3>${opt.title}</h3>`:''}<p class="q">${esc(it.q)}</p>${it.big?`<div class="big">${it.big}</div>`:''}<div class="row"><button class="btn ghost" id="sayQ">🔊 Escuchar</button><input type="text" id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Respuesta"><button class="btn" id="tok">Revisar</button></div><p class="count" style="margin-top:8px">Aciertos: ${n}</p><p class="msg" id="msg"></p>`;
+  $('#sayQ').onclick=()=>say(it.say||it.a,it.lang||'es');const chk=()=>{const v=$('#tin').value.trim();const ok=norm(v)===norm(it.a);beep(ok);
+   if(ok){n++;addStar();let x='';if(opt.punct&&/[.]$/.test(it.a)){if(v[0]!==v[0].toUpperCase())x+=' Recuerda la mayúscula.';if(!v.endsWith('.'))x+=' Falta el punto.'}setMsg(true,`¡Correcto! "${it.a}" +1 ⭐${x}`);later(next,1700)}else setMsg(false,it.hint||'Escucha otra vez y revisa letra por letra')};
+  $('#tok').onclick=chk;$('#tin').onkeydown=e=>{if(e.key==='Enter')chk()};if(opt.autoSay)later(()=>say(it.say||it.a,it.lang||'es'),300)}
+ next()}
+
+/* ---------- MATEMÁTICAS ---------- */
+function gBuild(){let t=rint(101,999),c=0,d=0,u=0;
+ function draw(){$('#game').innerHTML=`<h3>Arma el número con bloques</h3><p class="q">Arma el número <b>${t}</b> <button class="say" id="sayN">🔊 ${numES(t)}</button></p>
+  <div class="b10"><div class="grp">${'<i class="plate"></i>'.repeat(c)}</div><div class="grp">${'<i class="rod"></i>'.repeat(d)}</div><div class="grp">${'<i class="cube"></i>'.repeat(u)}</div></div>
+  <div class="ctl">${[['C','Centenas',c,'🟩'],['D','Decenas',d,'🟥'],['U','Unidades',u,'🟦']].map(([k,n,v,e])=>`<div>${e} ${n}<b>${v}</b><button data-k="${k}" data-v="-1">−</button> <button data-k="${k}" data-v="1">+</button></div>`).join('')}</div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="chk">✔ Revisar</button><span class="count">${c*100+d*10+u} = ${c} C + ${d} D + ${u} U</span></div><p class="msg" id="msg"></p>`;
+  $('#sayN').onclick=()=>say(numES(t),'es');
+  $('#game .ctl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=+b.dataset.v;if(b.dataset.k==='C')c=Math.max(0,Math.min(9,c+v));if(b.dataset.k==='D')d=Math.max(0,Math.min(9,d+v));if(b.dataset.k==='U')u=Math.max(0,Math.min(9,u+v));tone(400+(c*100+d*10+u)/2,.08);draw()};
+  $('#chk').onclick=()=>{const ok=c*100+d*10+u===t;beep(ok);if(ok){addStar(2);setMsg(true,`¡Exacto! ${t} = ${c} centenas, ${d} decenas y ${u} unidades. +2 ⭐`);say(numES(t),'es');later(()=>{t=rint(101,999);c=d=u=0;draw()},2200)}else setMsg(false,`Tienes ${c*100+d*10+u}. Revisa centenas, decenas y unidades.`)}}
+ draw()}
+function gColumns(){let op,a,b,res;
+ function gen(){op=Math.random()<.5?'+':'-';if(op==='+'){const ad=[rint(1,4),rint(0,5),rint(0,5)],bd=[rint(1,4),rint(0,9-ad[1]),rint(0,9-ad[2])];bd[0]=Math.min(bd[0],9-ad[0]);a=ad[0]*100+ad[1]*10+ad[2];b=bd[0]*100+bd[1]*10+bd[2];res=a+b}
+  else{const ad=[rint(3,9),rint(2,9),rint(2,9)],bd=[rint(1,ad[0]-1),rint(0,ad[1]),rint(0,ad[2])];a=ad[0]*100+ad[1]*10+ad[2];b=bd[0]*100+bd[1]*10+bd[2];res=a-b}}
+ function draw(){const A=String(a),B=String(b).padStart(3,' ');
+  $('#game').innerHTML=`<h3>${op==='+'?'Suma':'Resta'} en columna</h3><p class="note" style="margin-top:0">Empieza por la derecha: primero Unidades, luego Decenas y al final Centenas.</p>
+  <div class="cols"><span></span><span class="h">C</span><span class="h">D</span><span class="h">U</span><span></span>${[...A].map(x=>`<span>${x}</span>`).join('')}<span>${op==='+'?'+':'−'}</span>${[...B].map(x=>`<span>${x.trim()}</span>`).join('')}<hr><span></span><input id="rC" inputmode="numeric" maxlength="1" aria-label="Centenas"><input id="rD" inputmode="numeric" maxlength="1" aria-label="Decenas"><input id="rU" inputmode="numeric" maxlength="1" aria-label="Unidades"></div>
+  <div class="row"><button class="btn" id="chk">✔ Revisar</button><button class="btn ghost" id="nx">Otra →</button></div><p class="msg" id="msg"></p>`;
+  $('#rU').focus();
+  $('#chk').onclick=()=>{const v=+(($('#rC').value||'0')+($('#rD').value||'0')+($('#rU').value||'0'));const ok=v===res;beep(ok);if(ok){addStar(2);setMsg(true,`¡Perfecto! ${a} ${op==='+'?'+':'−'} ${b} = ${res}: ${numES(res)}. +2 ⭐`);say(numES(res),'es');later(()=>{gen();draw()},2300)}else{const R=String(res).padStart(3,'0');const bad=[['C',$('#rC').value,R[0]],['D',$('#rD').value,R[1]],['U',$('#rU').value,R[2]]].filter(x=>x[1]!==x[2]).map(x=>x[0]);setMsg(false,'Revisa la columna de '+bad.map(k=>({C:'Centenas',D:'Decenas',U:'Unidades'})[k]).join(' y '))}};
+  $('#nx').onclick=()=>{gen();draw()}}
+ gen();draw()}
+function gSym(){let L=[],R=[];
+ function gen(){L=Array.from({length:6},()=>Array.from({length:4},()=>Math.random()<.35));R=Array.from({length:6},()=>Array(4).fill(false))}
+ function draw(){let h='';for(let r=0;r<6;r++){for(let c=0;c<4;c++)h+=`<button class="fixed ${L[r][c]?'on':''}" tabindex="-1" aria-hidden="true"></button>`;for(let c=0;c<4;c++)h+=`<button data-r="${r}" data-c="${c}" class="${R[r][c]?'on':''}" aria-label="casilla"></button>`}
+  $('#game').innerHTML=`<h3>Espejo mágico: completa la simetría 🦋</h3><p class="note" style="margin-top:0">La línea punteada es el eje de simetría. Pinta el lado derecho como si fuera el reflejo del izquierdo en un espejo.</p><div class="sym" id="grid">${h}</div><div class="row"><button class="btn" id="chk">✔ Revisar</button><button class="btn ghost" id="nx">Otra figura →</button></div><p class="msg" id="msg"></p>`;
+  $('#grid').onclick=e=>{const b=e.target.closest('button[data-r]');if(!b)return;R[b.dataset.r][b.dataset.c]=!R[b.dataset.r][b.dataset.c];b.classList.toggle('on');tone(500,.05)};
+  $('#chk').onclick=()=>{let ok=true;for(let r=0;r<6;r++)for(let c=0;c<4;c++)if(R[r][c]!==L[r][3-c])ok=false;beep(ok);if(ok){addStar(3);setMsg(true,'¡Figura simétrica! Los dos lados son iguales, como las alas de una mariposa. +3 ⭐');later(()=>{gen();draw()},2000)}else setMsg(false,'Todavía no es un reflejo. Fíjate en la fila que está pegada a la línea.')};
+  $('#nx').onclick=()=>{gen();draw()}}
+ gen();draw()}
+function gRuler(){let st,len,obj;
+ function gen(){st=Math.random()<.35?rint(1,3):0;len=rint(3,10);obj=pick([['lápiz','#FFD124'],['borrador','#FF8FA3'],['clip','#9AA5B4'],['crayola','#20BF55'],['palito','#C68B59']])}
+ function draw(){const px=38,x0=20,W=x0*2+15*px;let t='';for(let i=0;i<=15;i++){t+=`<line x1="${x0+i*px}" x2="${x0+i*px}" y1="70" y2="95" stroke="#2D3748" stroke-width="2"/><text x="${x0+i*px}" y="112" text-anchor="middle" font-size="16" font-weight="700" fill="#2D3748">${i}</text>`;if(i<15)t+=`<line x1="${x0+i*px+px/2}" x2="${x0+i*px+px/2}" y1="70" y2="84" stroke="#2D3748" stroke-width="1.5"/>`}
+  const opts=shuf([...new Set([len,st?len+st:len+1,len-1>0?len-1:len+2,len+2])]).slice(0,4);if(!opts.includes(len))opts[0]=len;
+  $('#game').innerHTML=`<h3>¡A medir con la regla! 📏</h3><p class="q">¿Cuántos centímetros mide el ${obj[0]}?</p><svg class="ruler" viewBox="0 0 ${W} 125" aria-label="Regla"><rect x="4" y="68" width="${W-8}" height="54" rx="6" fill="#FFF3C4" stroke="#C9A96A" stroke-width="2"/>${t}<rect x="${x0+st*px}" y="26" width="${len*px}" height="30" rx="12" fill="${obj[1]}" stroke="#2D3748" stroke-width="2"/></svg>
+  <div class="opts">${shuf(opts).map(v=>`<button class="opt" data-v="${v}">${v} cm</button>`).join('')}</div><p class="msg" id="msg"></p><p class="note">Regla de oro: se mide desde el 0. ${st?'¡Ojo! Este objeto no empieza en el 0: cuenta los saltitos.':''}</p>`;
+  $('#game .opts').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const ok=+b.dataset.v===len;b.classList.add(ok?'right':'wrong');beep(ok);if(ok){addStar(st?2:1);setMsg(true,`¡Sí! Mide ${len} centímetros. +${st?2:1} ⭐`);later(()=>{gen();draw()},1700)}else setMsg(false,st?`Empieza en ${st}, no en 0. Cuenta los saltitos desde ${st}.`:'Mira dónde termina el objeto.')}}
+ gen();draw()}
+const MATH_ACTS=[
+ ['🧱 Arma el número',gBuild],
+ ['🔢 Lee el número',()=>mcGame(()=>{const n=rint(100,999);const o=new Set();while(o.size<3){const m=pick([n+10,n-10,n+100,n-100,n+1,n-1,n-20,n+20,Number(String(n).split('').reverse().join(''))]);if(m!==n&&m>=100&&m<=999)o.add(m)}return{q:'¿Cómo se lee este número?',big:n,a:numES(n),o:[...o].map(numES),after:numES(n)}},{title:'La familia de los cienes'})],
+ ['🐊 Cocodrilo Camilo',()=>mcGame(()=>{let a=rint(100,999),b=Math.random()<.15?a:pick([rint(100,999),a+rint(-20,20),a-rint(1,9)*10]);b=Math.max(100,Math.min(999,b));const s=a>b?'>':a<b?'<':'=';return{q:'¿Hacia dónde abre la boca el cocodrilo?',big:`${a} 🐊 ${b}`,a:s,o:['>','<','='].filter(x=>x!==s),k:2,hint:'Mira primero las centenas, luego las decenas y al final las unidades.',ok:`${a} ${s} ${b}.`}},{k:2,title:'El cocodrilo come el número más grande'})],
+ ['🐸 Saltos de rana',()=>mcGame(()=>{const step=pick([10,100,-10]);const start=step===100?100*rint(1,4):step===10?rint(10,40)*10:rint(30,90)*10;const arr=Array.from({length:6},(_,i)=>start+i*step);const k=rint(1,5);const ans=arr[k];return{q:`Completa la secuencia (de ${Math.abs(step)} en ${Math.abs(step)}${step<0?' hacia atrás':''})`,pre:`<div class="seq">${arr.map((v,i)=>`<span class="${i===k?'gap':''}">${i===k?'?':v}</span>`).join('')}</div>`,a:String(ans),o:[String(ans+10),String(ans-10),String(ans+100),String(ans+1)].filter(x=>x!==String(ans)),hint:'Cuenta los saltos: ¿cuánto aumenta o disminuye cada vez?'}},{title:'Saltos de rana'})],
+ ['➕ Sumas y restas',gColumns],
+ ['🦋 Simetría',gSym],
+ ['📏 Medir',gRuler],
+ ['🖐️ Medidas del cuerpo',()=>mcGame([{q:'Desde el pulgar hasta el meñique con la mano bien abierta es…',a:'la cuarta',o:['el paso','el pie','el clip']},{q:'¿Por qué las medidas con el cuerpo se llaman arbitrarias?',a:'Porque cada persona tiene un tamaño distinto',o:['Porque son muy exactas','Porque se usan en el colegio','Porque son de metal']},{q:'¿Con qué herramienta medimos en centímetros?',a:'La regla',o:['El reloj','La balanza','El termómetro']},{q:'¿Desde qué número empezamos a medir con la regla?',a:'Desde el 0',o:['Desde el 1','Desde el borde','Desde el 10']},{q:'Un paso normal al caminar sirve para medir…',a:'el largo del patio',o:['un borrador','una hormiga','un clip']},{q:'1 centena es igual a…',a:'10 decenas',o:['10 unidades','100 decenas','1 decena']},{q:'¿Cuál tiene eje de simetría?',a:'Las alas de una mariposa',o:['Una piedra cualquiera','Un garabato','Una mancha de pintura']}],{title:'Repaso de medidas y simetría'})]
+];
+
+/* ---------- SOCIALES ---------- */
+const SOC_ACTS=[
+ ['🌅 Momentos del día',()=>mcGame([{q:'Me cepillo los dientes, desayuno y voy al colegio.',a:'Mañana',o:['Tarde','Noche']},{q:'Sale la luna y las estrellas, escucho un cuento y me duermo.',a:'Noche',o:['Mañana','Tarde']},{q:'Almuerzo con mi familia y después hago las tareas.',a:'Tarde',o:['Mañana','Noche']},{q:'Sale el sol y me despierto.',a:'Mañana',o:['Tarde','Noche']},{q:'Ceno algo ligero antes de dormir.',a:'Noche',o:['Mañana','Tarde']},{q:'Después del almuerzo juego fútbol con mis amigos.',a:'Tarde',o:['Mañana','Noche']}],{k:2,title:'¿Mañana, tarde o noche?'})],
+ ['📅 Ayer, hoy, mañana',()=>mcGame([{q:'Comí helado de fresa y jugué en el parque.',a:'Ayer (pasado)',o:['Hoy (presente)','Mañana (futuro)']},{q:'Estoy estudiando y aprendiendo mucho.',a:'Hoy (presente)',o:['Ayer (pasado)','Mañana (futuro)']},{q:'Iré al colegio a ver a mi profesora.',a:'Mañana (futuro)',o:['Ayer (pasado)','Hoy (presente)']},{q:'Visité a mis abuelos y me contaron historias.',a:'Ayer (pasado)',o:['Hoy (presente)','Mañana (futuro)']},{q:'Jugaré un partido de fútbol con mis primos.',a:'Mañana (futuro)',o:['Ayer (pasado)','Hoy (presente)']},{q:'Estoy leyendo un cuento ahora mismo.',a:'Hoy (presente)',o:['Ayer (pasado)','Mañana (futuro)']}],{k:2,title:'La línea mágica del tiempo'})],
+ ['👨‍👩‍👦 Mi familia',()=>mcGame([{q:'El papá de tu papá es tu…',a:'abuelo',o:['tío','primo','hermano']},{q:'La mamá de tu mamá es tu…',a:'abuela',o:['tía','prima','hermana']},{q:'El hijo de tu tío es tu…',a:'primo',o:['abuelo','papá','sobrino']},{q:'La hermana de tu papá es tu…',a:'tía',o:['abuela','prima','mamá']},{q:'¿Quiénes nos cuidan, nos aman y nos educan en casa?',a:'Papá y mamá',o:['Los vecinos','El panadero','Los bomberos']},{q:'¿Quiénes son nuestros compañeros de aventuras y juegos?',a:'Hermanos y primos',o:['Los médicos','Los bomberos','Los abuelos de otros']}],{title:'El árbol de la familia'})],
+ ['⏳ Antes y ahora',()=>mcGame([{q:'Escribían con pluma de tinta o tiza en pizarras de piedra.',a:'Antes',o:['Ahora']},{q:'Usamos tablets y pantallas interactivas en el salón.',a:'Ahora',o:['Antes']},{q:'Las familias se comunicaban con cartas de papel.',a:'Antes',o:['Ahora']},{q:'Hacemos videollamadas con los abuelos por el celular.',a:'Ahora',o:['Antes']},{q:'El barrio tenía calles de tierra y pocas casas.',a:'Antes',o:['Ahora']},{q:'Hay calles pavimentadas, puentes y tiendas iluminadas.',a:'Ahora',o:['Antes']},{q:'Usabas pañales, tomabas tetero y no sabías caminar.',a:'Antes',o:['Ahora']},{q:'Lees palabras, corres veloz y ayudas a ordenar tus juguetes.',a:'Ahora',o:['Antes']}],{k:1,title:'¿Antes o ahora?'})],
+ ['🏘️ Mi barrio',()=>mcGame([{q:'¿Dónde compro pan calientito?',a:'La panadería',o:['El hospital','La estación de bomberos','El parque']},{q:'Me enfermé, ¿a dónde voy?',a:'El hospital',o:['La panadería','El parque','El supermercado']},{q:'Hay un incendio, ¿a quién llamamos?',a:'A los bomberos',o:['Al panadero','Al profesor','Al tendero']},{q:'Quiero columpiarme y respirar aire fresco.',a:'El parque',o:['El hospital','La panadería','El supermercado']},{q:'Necesitamos frutas, verduras y víveres.',a:'El supermercado o la tienda',o:['La estación de bomberos','El hospital','El parque']},{q:'¿Cómo cuidamos el barrio?',a:'No botando basura al suelo',o:['Rayando las paredes','Gritando de noche','Dañando las plantas']}],{title:'Los lugares de mi comunidad'})],
+ ['🏫 Mi colegio',()=>mcGame([{q:'¿Qué valores practicamos con los compañeros?',a:'Respeto, solidaridad y amistad',o:['Gritos y peleas','Burlas','Egoísmo']},{q:'¿Qué hacemos en el colegio?',a:'Aprendemos a leer, escribir, sumar y cantar',o:['Solo dormimos','Nada','Vemos televisión todo el día']},{q:'¿Qué debemos cuidar en el colegio?',a:'Los pupitres, los libros y el patio',o:['Nada','Solo mi lonchera','Los carros de la calle']},{q:'En los tiempos de los abuelos, ¿había computadores en el colegio?',a:'No',o:['Sí']}],{title:'Mi colegio y sus cambios'})]
+];
+
+/* ---------- ENGLISH ---------- */
+const TR=[['car','🚗','carro'],['bus','🚌','bus'],['train','🚆','tren'],['bike','🚲','bicicleta'],['plane','✈️','avión'],['boat','⛵','barco']];
+function gSpell(){let it,built='';
+ function next(){it=pick(TR);built='';draw()}
+ function draw(){$('#game').innerHTML=`<h3>Spell the transport 🚦</h3><div class="big">${it[1]}</div><div class="row" style="justify-content:center;margin-bottom:10px"><button class="btn ghost" id="sp">🔊 Listen</button></div><div class="seq" style="justify-content:center">${it[0].split('').map((_,i)=>`<span>${(built[i]||'_').toUpperCase()}</span>`).join('')}</div><div class="row" style="justify-content:center">${shuf(it[0].split('').map((ch,i)=>[ch,i])).map(([ch,i])=>`<button class="opt" style="min-width:56px" data-i="${i}">${ch.toUpperCase()}</button>`).join('')}</div><div class="row" style="margin-top:12px;justify-content:center"><button class="btn ghost" id="rs">↺</button></div><p class="msg" id="msg"></p>`;
+  $('#sp').onclick=()=>say(it[0],'en');$('#rs').onclick=()=>{built='';draw()};
+  $('#game').querySelectorAll('.opt').forEach(b=>{if(built.length>0&&b.dataset.used)b.disabled=true;b.onclick=()=>{built+=b.textContent.toLowerCase();b.disabled=true;tone(500,.06);$('#game').querySelectorAll('.seq span').forEach((s,i)=>s.textContent=(built[i]||'_').toUpperCase());if(built.length===it[0].length){const ok=built===it[0];beep(ok);if(ok){addStar(2);setMsg(true,`Great! ${it[0].toUpperCase().split('').join(' ')} = ${it[2]}. +2 ⭐`);say(it[0],'en');later(next,1800)}else setMsg(false,'Try again! Toca ↺')}}})}
+ next()}
+const ANIM={lion:'🦁',giraffe:'🦒',monkey:'🐒',elephant:'🐘',zebra:'🦓',crocodile:'🐊',hippo:'🦛',snake:'🐍'};
+const NUMW=['','one','two','three','four','five'];
+const ENG_ACTS=[
+ ['🚗 Transport',()=>mcGame(()=>{const t=pick(TR);return{q:'Listen: which one?',say:t[0],lang:'en',a:t[1],o:TR.filter(x=>x!==t).map(x=>x[1]),after:t[0]}},{lang:'en',title:'Means of transportation'})],
+ ['🔤 Spell it',gSpell],
+ ['⚖️ There is / are',()=>mcGame(()=>{const k=pick(Object.keys(ANIM));const n=pick([1,1,2,3,4]);const word=n===1?`a ${k}`:`${NUMW[n]} ${k==='monkey'?'monkeys':k==='hippo'?'hippos':k+'s'}`;const a=n===1?'There is':'There are';return{q:`___ ${word} in the zoo.`,big:ANIM[k].repeat(n),a,o:[n===1?'There are':'There is'],k:1,lang:'en',say:`${a} ${word} in the zoo`,after:`${a} ${word} in the zoo`,hint:'¿Cuántos hay? 1 → There is. 2 o más → There are.'}},{lang:'en',k:1,title:'There is or There are?'})],
+ ['🦒 Safari riddles',()=>mcGame([{q:'It is big and has a long trunk.',a:'Elephant',o:['Giraffe','Monkey','Lion']},{q:'It is tall and has a long neck.',a:'Giraffe',o:['Elephant','Lion','Snake']},{q:'It can climb trees.',a:'Monkey',o:['Hippo','Crocodile','Elephant']},{q:'It is the king of the jungle.',a:'Lion',o:['Monkey','Zebra','Giraffe']},{q:'It is black and white and has stripes.',a:'Zebra',o:['Lion','Hippo','Monkey']},{q:'It is long and has no legs.',a:'Snake',o:['Giraffe','Elephant','Zebra']}].map(x=>({...x,lang:'en',after:x.a})),{lang:'en',title:'Safari riddles'})],
+ ['⚽ Play, read, swim…',()=>mcGame([{q:'I like to ___ soccer. ⚽',a:'play',o:['read','swim','ride']},{q:'I like to ___ books. 📖',a:'read',o:['play','ride','draw']},{q:'I like to ___. 🏊',a:'swim',o:['read','draw','ride']},{q:'I like to ___ the guitar. 🎸',a:'play',o:['ride','read','swim']},{q:'I like to ___ pictures. 🎨',a:'draw',o:['swim','ride','read']},{q:'I like to ___ a bike. 🚲',a:'ride',o:['play','read','draw']},{q:'I like to ___. 💃',a:'dance',o:['read','ride','draw']}].map(x=>({...x,lang:'en',say:x.q.replace('___',x.a).replace(/[^\w\s.]/g,''),after:x.q.replace('___',x.a).replace(/[^\w\s.]/g,'')})),{lang:'en',title:'Sports and hobbies'})],
+ ['🏃 -ING',()=>typeGame([['run','running','Duplica la n'],['play','playing','Solo agrega -ing'],['jump','jumping','Solo agrega -ing'],['swim','swimming','¡Duplica la m!'],['read','reading','Solo agrega -ing'],['dance','dancing','Quita la e final'],['climb','climbing','Solo agrega -ing'],['sleep','sleeping','Solo agrega -ing'],['take','taking','Quita la e final']].map(([b,a,h])=>({q:`Write the -ING form of "${b}"`,big:b.toUpperCase()+' → ?',a,say:a,lang:'en',hint:'Pista: '+h})),{title:'Actions with -ING'})],
+ ['📖 Emma at the Zoo',()=>mcGame([{q:'Where is Emma?',a:'At the zoo',o:['At school','At the beach']},{q:'The lion is…',a:'sleeping',o:['running','swimming']},{q:'The monkeys are…',a:'climbing',o:['swimming','sleeping']},{q:'Emma is…',a:'taking pictures',o:['reading','dancing']}].map(x=>({...x,lang:'en',pre:'<p class="text">🦁 Emma is at the zoo. She is looking at the animals. The lion is sleeping. Two monkeys are climbing. Emma is taking pictures.</p>',say:'Emma is at the zoo. She is looking at the animals. The lion is sleeping. Two monkeys are climbing. Emma is taking pictures. '+x.q})),{k:2,lang:'en',title:'Reading: Emma at the Zoo'})],
+ ['✍️ My sentences',()=>typeGame(['There is a lion in the zoo.','There are three monkeys.','I like to play soccer.','Emma is taking pictures.','I go to school by bus.','A plane can fly.'].map(s=>({q:'Listen and write the sentence:',a:s,lang:'en',big:'🎧'})),{punct:true,autoSay:true,title:'My English sentences'})]
+];
+
+/* ---------- LENGUAJE ---------- */
+const LIT_ACTS=[
+ ['🎧 Dictado de palabras',()=>typeGame(['tomate','pelota','molino','mariposa','sirena','delfín','camisa','chocolate'].map(w=>({q:'Escucha y escribe la palabra:',a:w,big:'🎧'})),{autoSay:true,title:'Dictado nivel 1'})],
+ ['📝 Dictado de frases',()=>typeGame(['Mi mamá me mima con amor.','El perro salta en el prado.','Mi tío toma sopa caliente.','La paloma vuela alto en el cielo.','Mi gato toma leche en la taza.','Daniel cuida su lindo dinosaurio.','Lucrecia come ciruelas dulces.','El payaso hace piruetas alegres.'].map(w=>({q:'Escucha y escribe la frase con mayúscula y punto:',a:w,big:'🎧'})),{autoSay:true,punct:true,title:'Dictado nivel 2'})],
+ ['🎶 Rimas',()=>mcGame([{q:'¿Qué palabra rima con MANZANA?',a:'campana',o:['pelota','ratón','sol']},{q:'¿Qué palabra rima con RATÓN?',a:'botón',o:['gato','luna','mesa']},{q:'¿Qué palabra rima con GATO?',a:'zapato',o:['perro','flor','casa']},{q:'¿Qué palabra rima con SOLCITO?',a:'pajarito',o:['mariposa','tambor','árbol']},{q:'¿Qué palabra rima con CORAZÓN?',a:'canción',o:['estrella','barco','sopa']},{q:'¿Qué palabra rima con LUNA?',a:'cuna',o:['sol','gato','mesa']}],{title:'Caza-rimas'})],
+ ['❓ Adivinanzas',()=>mcGame([{q:'Tengo agujas pero no sé coser, tengo números pero no sé leer. ¿Quién soy?',a:'El reloj',o:['La regla','El libro','La aguja']},{q:'Blanca por dentro, verde por fuera; si quieres que te lo diga, espera.',a:'La pera',o:['La manzana','El limón','La sandía']},{q:'Oro parece, plata no es. ¿Qué es?',a:'El plátano',o:['La moneda','El sol','El anillo']},{q:'Tiene dientes y no come, tiene cabeza y no es hombre.',a:'El ajo',o:['El peine','El perro','El tiburón']}],{title:'Adivina, adivinador'})],
+ ['🏷️ Sustantivos',()=>mcGame(()=>{const W=[['mamá','Persona'],['doctora','Persona'],['Julián','Persona'],['león','Animal'],['jirafa','Animal'],['tortuga','Animal'],['parque','Lugar'],['colegio','Lugar'],['Montería','Lugar'],['playa','Lugar'],['lápiz','Cosa'],['cuaderno','Cosa'],['balón','Cosa'],['juguete','Cosa']];const w=pick(W);return{q:`"${w[0]}" es el nombre de…`,big:w[0],a:w[1],o:['Persona','Animal','Lugar','Cosa'].filter(x=>x!==w[1]),say:w[0],hint:'¿Es alguien, un animal, un sitio o un objeto?'}},{title:'¿Persona, animal, lugar o cosa?'})],
+ ['🔠 Común o propio',()=>mcGame(()=>{const W=[['perro','Común'],['río','Común'],['niño','Común'],['ciudad','Común'],['Julián','Propio'],['Bobby','Propio'],['Colombia','Propio'],['Montería','Propio'],['Sinú','Propio'],['gato','Común']];const w=pick(W);return{q:`¿"${w[0]}" es un sustantivo común o propio?`,big:w[0],a:w[1],o:[w[1]==='Común'?'Propio':'Común'],k:1,say:w[0],hint:'Los propios son nombres especiales y siempre empiezan con mayúscula.'}},{k:1,title:'Sustantivos comunes y propios'})],
+ ['👑 Artículos',()=>mcGame(()=>{const W=[['estrella','la'],['barco','el'],['luna','la'],['zapato','el'],['gato','el'],['casa','la'],['osos','los'],['casas','las'],['manzanas','las'],['carros','los'],['flor','la'],['balón','el']];const w=pick(W);return{q:`¿Qué artículo va delante? ___ ${w[0]}`,big:'___ '+w[0],a:w[1],o:['el','la','los','las'].filter(x=>x!==w[1]),after:w[1]+' '+w[0],hint:'¿Es uno o varios? ¿Masculino o femenino?'}},{title:'El cofre de los artículos'})],
+ ['💌 La carta',gLetter]
+];
+function gLetter(){const P=[['Lugar y fecha','Montería, 15 de diciembre de 2026'],['Saludo','Querida abuelita Rosa:'],['Cuerpo o mensaje','Te escribo para contarte que aprendí la centena y saqué muchas estrellas. Te quiero mucho.'],['Despedida','Con un abrazo gigante,'],['Firma','Julián']];let k=0;
+ const order=shuf(P.map((p,i)=>i));
+ function draw(){$('#game').innerHTML=`<h3>Las 5 partes de la carta 💌</h3><p class="note" style="margin-top:0">Toca las partes en orden: primero ${P[Math.min(k,4)][0].toLowerCase()}.</p><div class="letter">${order.map(i=>`<span data-i="${i}" class="${i<k?'done':''}">${i<k?`<b>${i+1}. ${P[i][0]}:</b> `:''}${esc(P[i][1])}</span>`).join('')}</div><p class="msg" id="msg"></p>${k>=5?`<h3 style="margin-top:14px">Ahora escribe tu carta ✍️</h3>${P.map((p,i)=>`<label style="display:block;margin:6px 0"><b>${i+1}. ${p[0]}</b><textarea id="lt${i}" style="min-height:${i===2?90:44}px"></textarea></label>`).join('')}<button class="btn" id="ltSave">✔ Terminé mi carta</button><p class="msg" id="msg2"></p>`:''}`;
+  $('#game .letter').onclick=e=>{const s=e.target.closest('span[data-i]');if(!s||k>=5)return;const i=+s.dataset.i;if(i===k){k++;tone(600,.1);if(k===5){addStar(3);say('¡Muy bien! Lugar y fecha, saludo, cuerpo, despedida y firma.','es')}draw();if(k===5)setMsg(true,'¡Ordenaste la carta! +3 ⭐')}else{beep(false);setMsg(false,`Esa no va todavía. Busca: ${P[k][0]}.`)}};
+  const sv=$('#ltSave');if(sv)sv.onclick=()=>{const empty=P.filter((_,i)=>!$('#lt'+i).value.trim());const m=$('#msg2');if(empty.length){m.className='msg no';m.textContent='Falta: '+empty.map(p=>p[0]).join(', ')}else{m.className='msg ok';m.textContent='¡Qué linda carta! +5 ⭐ Cópiala en tu cuaderno y entrégala.';addStar(5)}}}
+ draw()}
+
+/* ---------- materias ---------- */
+const SUBJ={
+ math:{c:'--math',cD:'--mathD',t:'Matemáticas',i:'El reino de la centena, la simetría y cómo medir el mundo. Lee cada tema y después juega para ganar estrellas.',acts:MATH_ACTS,ls:[
+  ['🏰 La centena',`<ul><li>1 unidad (U) = 1 cubito 🟦</li><li>1 decena (D) = 10 unidades 🟥</li><li>1 centena (C) = 10 decenas = 100 unidades 🟩</li></ul><p>345 = 3 centenas + 4 decenas + 5 unidades = 300 + 40 + 5.</p>`],
+  ['🔢 La familia de los cienes',`<p>100 cien · 200 doscientos · 300 trescientos · 400 cuatrocientos · <b>500 quinientos</b> (¡no cincocientos!) · 600 seiscientos · 700 setecientos · 800 ochocientos · 900 novecientos.</p>`],
+  ['🐊 Mayor, menor, igual',`<p>El cocodrilo Camilo abre la boca hacia el número más grande: 350 &gt; 120 · 115 &lt; 240 · 100 = 100.</p><p>Compara primero las centenas, luego las decenas y al final las unidades.</p>`],
+  ['🐸 Secuencias',`<p>De 10 en 10: 100, 110, 120, 130…<br>De 100 en 100: 100, 200, 300…<br>Hacia atrás: 150, 140, 130, 120…</p>`],
+  ['➕ Sumas y restas de 3 cifras',`<p>Siempre empezamos por la derecha: unidades, decenas y al final centenas.</p><p>234 + 142 = 376 · 587 − 231 = 356</p>`],
+  ['🦋 Simetría',`<p>Una figura es simétrica cuando al doblarla por la mitad los dos lados son idénticos, como en un espejo. La línea que la divide es el <b>eje de simetría</b>. Ejemplos: alas de mariposa, tu carita, una hoja, un corazón.</p>`],
+  ['📏 Medir',`<p><b>Medidas arbitrarias:</b> la cuarta, el paso, el pie, clips o lápices. Cambian según quién mida.</p><p><b>El centímetro (cm):</b> se mide con la regla y siempre desde el <b>0</b>.</p>`]]},
+ soc:{c:'--soc',cD:'--socD',t:'Ciencias Sociales',i:'El tiempo, la familia, el colegio y el barrio: cómo cambian las cosas con los años.',acts:SOC_ACTS,ls:[
+  ['🌅 Los momentos del día',`<ul><li><b>Mañana:</b> sale el sol, me cepillo, desayuno y voy al colegio.</li><li><b>Tarde:</b> almuerzo, hago tareas y juego.</li><li><b>Noche:</b> salen la luna y las estrellas, ceno y duermo.</li></ul>`],
+  ['📅 Ayer, hoy y mañana',`<ul><li><b>Ayer</b> (pasado): lo que ya ocurrió.</li><li><b>Hoy</b> (presente): lo que vivimos ahora.</li><li><b>Mañana</b> (futuro): lo que vendrá.</li></ul>`],
+  ['👨‍👩‍👦 La familia',`<p>Abuelos (los papás de tus papás), papá y mamá, hermanos y primos, y tú: ¡el tesoro de la familia!</p><p>Antes eras un bebé con pañales y tetero; ahora lees, corres y ayudas en casa.</p>`],
+  ['🏫 Mi colegio',`<p>Aprendemos, compartimos y practicamos el respeto, la solidaridad y la amistad. Antes se escribía con pluma o tiza en pizarras de piedra; hoy usamos colores, tablets y pantallas.</p>`],
+  ['🏘️ Mi barrio',`<p>Parque, panadería, hospital, estación de bomberos, supermercado o tienda. Antes había calles de tierra y pocas casas; hoy hay calles pavimentadas y puentes. Cuidamos el barrio sin botar basura y respetando a los vecinos.</p>`]]},
+ eng:{c:'--eng',cD:'--engD',t:'English · Units 6 & 7',i:'Cambridge Level Up 1: transport, there is / there are, zoo animals, sports and the -ING form.',acts:ENG_ACTS,ls:[
+  ['🚗 Transport',`<p>car 🚗 · bus 🚌 · train 🚆 · bike 🚲 · plane ✈️ · boat ⛵</p><p><i>I go to school by bus. I ride a bike. A plane can fly.</i></p><button class="say" data-s="car, bus, train, bike, plane, boat" data-l="en">🔊 Listen</button>`],
+  ['⚖️ There is / There are',`<p><b>There is</b> + 1: <i>There is a lion in the zoo.</i><br><b>There are</b> + 2 o más: <i>There are two monkeys in the zoo.</i></p>`],
+  ['🦒 Zoo animals',`<p>elephant 🐘 · giraffe 🦒 · monkey 🐒 · lion 🦁</p><p><i>It is big and has a long trunk → elephant.</i></p><button class="say" data-s="elephant, giraffe, monkey, lion" data-l="en">🔊 Listen</button>`],
+  ['⚽ Sports and hobbies',`<p><b>play</b> soccer / the guitar · <b>read</b> books · <b>swim</b> · <b>draw</b> pictures · <b>ride</b> a bike · <b>dance</b></p>`],
+  ['🏃 -ING',`<p>run → running · swim → swimming (¡duplica!) · dance → dancing (quita la e) · take → taking · play → playing · climb → climbing · sleep → sleeping</p>`]]},
+ lit:{c:'--lit',cD:'--litD',t:'Lenguaje y Literatura',i:'Dictado, rimas, poemas, adivinanzas, sustantivos, artículos y la carta.',acts:LIT_ACTS,ls:[
+  ['🔤 Lectura y dictado',`<p>Juntamos los sonidos como trenecitos: M, P, S, L, T, N, D, R/RR, C, B, V, F, G, J, CH, LL, Ñ, Z, Q.</p><p>Para el dictado: "To-ma-te", despacio y marcando cada sílaba.</p>`],
+  ['🎶 Textos líricos',`<p><b>Rimas:</b> manzana–campana, ratón–botón, gato–zapato.</p><p><b>Poema:</b> <i>Mariposa del aire, qué hermosa eres…</i></p><p><b>Adivinanzas:</b> juegos con pistas secretas.</p>`],
+  ['🏷️ Sustantivos',`<p>Nombran personas, animales, lugares y cosas.</p><p><b>Comunes</b> (perro, río) con minúscula. <b>Propios</b> (Julián, Colombia) ¡siempre con mayúscula!</p>`],
+  ['👑 El artículo',`<p>Masculino: <b>el</b>, <b>un</b> / <b>los</b>, <b>unos</b>. Femenino: <b>la</b>, <b>una</b> / <b>las</b>, <b>unas</b>.</p><p>El gato ✅ La gato ❌</p>`],
+  ['💌 La carta',`<p>1. Lugar y fecha · 2. Saludo · 3. Cuerpo o mensaje · 4. Despedida · 5. Firma.</p>`]]}
+};
+let curAct=0;
+function openSub(s,actIdx=0){G++;sub=s;const S=SUBJ[s];document.documentElement.style.setProperty('--c',`var(${S.c})`);document.documentElement.style.setProperty('--cD',`var(${S.cD})`);
+ $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.t===s));$('#subTitle').textContent=S.t;$('#subIntro').textContent=S.i;
+ $('#lessons').innerHTML=S.ls.map(([h,b],i)=>`<details class="ls" ${i===0?'open':''}><summary>${h}</summary>${b}</details>`).join('');
+ $('#acts').innerHTML=S.acts.map((a,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===actIdx}">${a[0]}</button>`).join('');
+ S.acts[actIdx][1]();try{history.replaceState(null,'','#'+s)}catch(e){}}
+$('#acts').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;G++;$$('#acts .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));SUBJ[sub].acts[+b.dataset.i][1]()};
+$('#lessons').addEventListener('click',e=>{const b=e.target.closest('.say');if(b)say(b.dataset.s,b.dataset.l)});
+$$('.tab').forEach(t=>t.onclick=()=>openSub(t.dataset.t));
+const h=location.hash.slice(1);openSub(SUBJ[h]?h:'math');
+try{speechSynthesis.getVoices()}catch(e){}
+}
+</script>
+</body>
+</html>
