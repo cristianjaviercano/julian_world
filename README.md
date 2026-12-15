@@ -6,7 +6,7 @@ cada `git push` a `main` publica el sitio en **https://estudiojulian.vercel.app*
 ## Estructura
 
 ```
-src/                         ← carpeta que publica Vercel (Root Directory = src)
+(raíz del repositorio)        ← Vercel publica la raíz tal cual
 ├── index.html               ← inicio de Julian World (tarjetas hacia cada sección)
 ├── vercel.json              ← cleanUrls
 ├── colegio/index.html       ← Colegio · Periodo III: Matemáticas, Sociales, English (Units 6–7) y Lenguaje,
@@ -19,7 +19,7 @@ src/                         ← carpeta que publica Vercel (Root Directory = sr
 
 ## Pendiente
 
-- Subir a `src/colegio/recursos/` las evaluaciones imprimibles y PDF originales del Periodo III
+- Subir a `colegio/recursos/` las evaluaciones imprimibles y PDF originales del Periodo III
   (están en `~/Documents/estudio_julian` del computador y en el despliegue anterior de Vercel).
 
 ## Datos que guarda el navegador
